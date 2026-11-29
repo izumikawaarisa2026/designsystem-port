@@ -1,6 +1,6 @@
 import React from "react";
 import SidebarNav from "./sidebar-nav";
-import { SummaryCard, Hl, NoData, PageLink, TagLink, RefList, RelatedPages, PageToc, hasRow, markNeg } from "./page-parts";
+import { SummaryCard, Hl, NoData, PageLink, TagLink, RefList, RelatedPages, hasRow, markNeg } from "./page-parts";
 
 /**
  * トークン/ファウンデーションレイヤー「文章・UXライティング」ページ。
@@ -595,7 +595,6 @@ export default function TokensWritingPage() {
             rows={ABOUT}
           />
 
-          <PageToc />
 
           <WritingPhilosophy />
 

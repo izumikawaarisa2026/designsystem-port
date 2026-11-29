@@ -1,6 +1,6 @@
 import React from "react";
 import SidebarNav from "./sidebar-nav";
-import { SummaryCard, Hl, NoData, PageLink, TagLink, RefList, PageToc, hasRow, markNeg } from "./page-parts";
+import { SummaryCard, Hl, NoData, PageLink, TagLink, RefList, hasRow, markNeg } from "./page-parts";
 
 /**
  * トークン/ファウンデーションレイヤー「レスポンシブデザイン」ページ(2026-11 ⑦本人レビューNo.014で「アダプティブ/レスポンシブデザイン」から改名。URLは変えていない)。
@@ -583,7 +583,6 @@ export default function TokensAdaptivePage() {
             rows={ABOUT}
           />
 
-          <PageToc />
 
           <RespVsAdapt />
 
