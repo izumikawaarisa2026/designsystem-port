@@ -193,17 +193,23 @@ function NestDiagram() {
       </div>
       <div style={styles.nestCol}>
         <div style={{ ...styles.nestHead, color: "#C2542A" }}>Apple ― 外側から順に計算(同心)</div>
-        <svg viewBox="0 0 260 210" style={{ width: "100%", maxWidth: 320 }} role="img" aria-label="Appleの同心の角丸の例">
-          <rect x="4" y="4" width="252" height="200" rx="34" fill="#F8ECE6" stroke="#C2542A" />
-          <text x="130" y="22" fontSize="9" fill="#C2542A" textAnchor="middle" fontFamily={mono}>外枠 R</text>
-          <rect x="16" y="30" width="228" height="162" rx="22" fill="#FFFFFF" stroke="#C2542A" />
-          <text x="130" y="48" fontSize="9" fill="#C2542A" textAnchor="middle" fontFamily={mono}>R − 余白12</text>
-          <rect x="28" y="56" width="204" height="124" rx="10" fill="#F4D9CE" />
-          <text x="130" y="76" fontSize="9" fill="#C2542A" textAnchor="middle" fontFamily={mono}>R − 24</text>
-          <rect x="40" y="132" width="180" height="36" rx="18" fill="#C2542A" opacity="0.85" />
-          <text x="130" y="154" fontSize="8.5" fill="#FFFFFF" textAnchor="middle" fontFamily={mono}>ボタン(カプセルなど)</text>
+        <svg viewBox="0 0 260 210" style={{ width: "100%", maxWidth: 320 }} role="img" aria-label="幅375ptのiPhoneの中サイズのウィジェットで、外側の角丸から余白16ptを引いて内側の角丸を決める例">
+          <rect x="2" y="2" width="256" height="206" rx="20" fill="#F3F6FA" stroke="#C9CDE0" />
+          <text x="130" y="16" fontSize="8.5" fill="#565D8A" textAnchor="middle" fontFamily={mono}>iPhone 画面の幅 375pt</text>
+          <rect x="14" y="26" width="232" height="110" rx="24" fill="#F8ECE6" stroke="#C2542A" />
+          <text x="26" y="41" fontSize="8.5" fill="#C2542A" fontFamily={mono}>ウィジェット(中)329×155pt  R=24(作例)</text>
+          <rect x="30" y="50" width="200" height="70" rx="8" fill="#FFFFFF" stroke="#C2542A" />
+          <text x="130" y="82" fontSize="9" fill="#C2542A" textAnchor="middle" fontFamily={mono}>内側 R=24−16=8</text>
+          <text x="130" y="96" fontSize="8" fill="#454C78" textAnchor="middle" fontFamily={mono}>(余白16pt=標準のマージン)</text>
+          <line x1="14" y1="128" x2="30" y2="128" stroke="#C2542A" /><text x="16" y="146" fontSize="8" fill="#C2542A" fontFamily={mono}>16</text>
+          <rect x="14" y="152" width="232" height="48" rx="24" fill="#F8ECE6" stroke="#C2542A" />
+          <rect x="25" y="163" width="210" height="26" rx="13" fill="#FFFFFF" stroke="#C2542A" />
+          <text x="130" y="180" fontSize="8.5" fill="#C2542A" textAnchor="middle" fontFamily={mono}>狭い余白11pt → 内側 R=24−11=13</text>
         </svg>
-        <p style={styles.nestNote}>Appleは段階の値を持たず、<strong>内側の角丸 = 外側の角丸 − 余白</strong>で決める。ツールバーの中の標準のボタンや入力欄は、自動でバーの角と同心になる。図の値(余白12)は説明のための作例だ。</p>
+        <table style={styles.nestTable}><tbody>
+          {[["24pt", "外側", "ウィジェットの角丸(Appleは値を公開していないため作例)"], ["16pt", "余白", "ウィジェットの標準のマージン(公式)"], ["8pt", "内側", "24 − 16。余白を狭い11pt(公式)にすると 24 − 11 = 13pt"]].map((r) => (<tr key={r[1]}><td style={styles.nestVal}>{r[0]}</td><td style={styles.nestName}>{r[1]}</td><td style={styles.nestParts}>{r[2]}</td></tr>))}
+        </tbody></table>
+        <p style={styles.nestNote}>Appleは段階の値を持たず、<strong>内側の角丸 = 外側の角丸 − 余白</strong>で決める。数値のうち、<strong>画面375×812pt・中サイズのウィジェット329×155pt・余白16pt(狭くするなら11pt)はAppleの公式の値</strong>、外側の角丸24ptは計算を示すための作例だ(Appleは角丸の値を公開していない)。ツールバーの中の標準のボタンや入力欄は、自動でバーの角と同心になる。</p>
       </div>
     </div>
   );
@@ -258,35 +264,25 @@ const SHAPE_GROUPS = [
     note: "中身で大きさが変わる「面」。面が大きいほど角丸も大きくする",
     rows: [
       {
-        shape: "square", name: "角なし", value: "0",
-        use: "画面の端に貼り付くコンポーネント",
-        g: [{ k: "None 0dp", v: "アプリバー、ナビゲーションレール、タブ、ドッキングしたツールバー、全画面の検索ビュー" }],
-        a: [
-          { k: "四角", v: "Apple Pay・Sign in with Appleのボタンは、ほかのボタンに合わせて四角にもできる" },
-          { k: "四角いボタン", v: "macOSの、表の行の追加・削除など特定のビューに付くボタン(Square buttons)。文字ではなく記号やアイコンを入れ、ビューの中か真下に置く" },
-          { k: "端末の角", v: "画面の角が丸い端末では、角やカメラの部分にかからないよう、システムのセーフエリアに合わせて配置する(ゲーム)" },
-        ],
-      },
-      {
-        shape: "small", name: "小さい固定値", value: "2〜8",
-        use: "小さく情報量の多いコンポーネント・選択や入力のコンポーネント",
+        shape: "large", name: "大きい固定値", value: "28〜48",
+        use: "画面の上に出る大きな面",
         g: [
-          { k: "Extra small 4dp", v: "メニュー、枠線の入力欄(塗りつぶしの入力欄は上の角だけ)、プレーンツールチップ、スナックバー" },
-          { k: "Small 8dp", v: "チップ(アシスト・フィルター・入力・候補)、押している間の小さいボタン" },
-          { k: "段階外の固定値", v: "チェックボックス 2dp、タブの選択中の下線 3dp" },
+          { k: "XXL 48dp / XL increased 32dp", v: "段階として定義されているが、標準コンポーネントの既定値では使われていない(独自のコンポーネント・ブランド表現向け)" },
+          { k: "Extra large 28dp", v: "ダイアログ、日付/時刻ピッカー、大きいFAB、ドッキングした検索ビュー、ボトムシート(上の角だけ)、四角型の大きいボタン" },
         ],
         a: [
-          { k: "4pt", v: "Apple Watchの大きな画像のコンプリケーション(システムが自動で付ける)" },
-          { k: "角丸を自分で付ける", v: "Walletのパスに載せるサムネイル画像(映画のポスターなど)は、正方形の画像に自分で角丸を付けて書き出す" },
+          { k: "44pt", v: "Dynamic Island(TrueDepthカメラの形に一致)" },
+          { k: "角丸のカード", v: "macOSのシート" },
+          { k: "角丸の背景", v: "iPadOSのポインタのハイライト効果。ポインタが半透明の角丸長方形に変わり、バーボタン・タブバー・セグメントコントロールなどの背景になる" },
         ],
       },
       {
         shape: "medium", name: "中くらいの固定値", value: "12〜20",
         use: "内容をまとめる面・浮かぶ操作",
         g: [
-          { k: "Medium 12dp", v: "カード、リッチツールチップ、小さいFAB、四角型の小さいボタン" },
-          { k: "Large 16dp", v: "FAB、小さい拡張FAB、リスト、ナビゲーションドロワー(外側の角だけ)、下から出るドロワー(上の角だけ)、四角型の中サイズのボタン" },
           { k: "Large increased 20dp", v: "中サイズのFAB・拡張FAB" },
+          { k: "Large 16dp", v: "FAB、小さい拡張FAB、リスト、ナビゲーションドロワー(外側の角だけ)、下から出るドロワー(上の角だけ)、四角型の中サイズのボタン" },
+          { k: "Medium 12dp", v: "カード、リッチツールチップ、小さいFAB、四角型の小さいボタン" },
         ],
         a: [
           { k: "ボタンと同じ角丸", v: "macOSの高さ可変のプッシュボタン(2行の文字や高いアイコン用)は、通常のプッシュボタンと同じ角丸と内側の余白にそろえる" },
@@ -294,16 +290,25 @@ const SHAPE_GROUPS = [
         ],
       },
       {
-        shape: "large", name: "大きい固定値", value: "28〜48",
-        use: "画面の上に出る大きな面",
+        shape: "small", name: "小さい固定値", value: "2〜8",
+        use: "小さく情報量の多いコンポーネント・選択や入力のコンポーネント",
         g: [
-          { k: "Extra large 28dp", v: "ダイアログ、日付/時刻ピッカー、大きいFAB、ドッキングした検索ビュー、ボトムシート(上の角だけ)、四角型の大きいボタン" },
-          { k: "XL increased 32dp / XXL 48dp", v: "段階として定義されているが、標準コンポーネントの既定値では使われていない(独自のコンポーネント・ブランド表現向け)" },
+          { k: "Small 8dp", v: "チップ(アシスト・フィルター・入力・候補)、押している間の小さいボタン" },
+          { k: "Extra small 4dp", v: "メニュー、枠線の入力欄(塗りつぶしの入力欄は上の角だけ)、プレーンツールチップ、スナックバー" },
+          { k: "段階外の固定値", v: "タブの選択中の下線 3dp、チェックボックス 2dp" },
         ],
         a: [
-          { k: "44pt", v: "Dynamic Island(TrueDepthカメラの形に一致)" },
-          { k: "角丸のカード", v: "macOSのシート" },
-          { k: "角丸の背景", v: "iPadOSのポインタのハイライト効果。ポインタが半透明の角丸長方形に変わり、バーボタン・タブバー・セグメントコントロールなどの背景になる" },
+          { k: "角丸を自分で付ける", v: "Walletのパスに載せるサムネイル画像(映画のポスターなど)は、正方形の画像に自分で角丸を付けて書き出す" },
+        ],
+      },
+      {
+        shape: "square", name: "角なし", value: "0",
+        use: "画面の端に貼り付くコンポーネント",
+        g: [{ k: "None 0dp", v: "アプリバー、ナビゲーションレール、タブ、ドッキングしたツールバー、全画面の検索ビュー" }],
+        a: [
+          { k: "四角", v: "Apple Pay・Sign in with Appleのボタンは、ほかのボタンに合わせて四角にもできる" },
+          { k: "四角いボタン", v: "macOSの、表の行の追加・削除など特定のビューに付くボタン(Square buttons)。文字ではなく記号やアイコンを入れ、ビューの中か真下に置く" },
+          { k: "端末の角", v: "画面の角が丸い端末では、角やカメラの部分にかからないよう、システムのセーフエリアに合わせて配置する(ゲーム)" },
         ],
       },
     ],
@@ -335,7 +340,6 @@ const SHAPE_GROUPS = [
         use: "高さが一定のボタン・スイッチ・つまみ・バッジ・選択表示",
         g: [{ k: "Full 50%", v: "丸型のボタン(ボタンの既定)、検索バー、バッジ、スイッチ(つまみと溝)、スライダーのつまみ、進捗バーの溝、ナビゲーションの選択表示、ドラッグハンドル、フローティングツールバー、セグメントボタン、スプリットボタン" }],
         a: [
-          { k: "カプセル", v: "watchOSで内容の中に置くボタン" },
           { k: "調整できる例", v: "Apple Pay・Sign in with Appleのボタンは、四角からカプセルまで角丸を調整できる" },
           { k: "円か楕円", v: "ライブアクティビティが2つあるとき、Dynamic Islandから離れて表示される最小表示は、中身の大きさで円か楕円になる" },
         ],
@@ -347,7 +351,7 @@ const SHAPE_GROUPS = [
         a: [
           { k: "Activityリング", v: "リングを囲む場合は、円形のマスクではなく角丸で円にする" },
           { k: "円のコンポーネント", v: "macOSのヘルプボタン(?マーク)、ラジオボタン、円形スライダーのつまみ" },
-          { k: "システムが円にマスク", v: "watchOSのアプリアイコン、Apple Watchの円形のコンプリケーション、ロック画面の円形ウィジェット、Game Centerの実績の画像" },
+          { k: "システムが円にマスク", v: "ロック画面の円形ウィジェット、Game Centerの実績の画像" },
         ],
       },
     ],

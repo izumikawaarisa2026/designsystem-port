@@ -96,7 +96,6 @@ const NAV_SECTIONS = [
       { label: "文章・UXライティング", path: "/tokens/writing", built: true },
       { label: "アイコン", path: "/tokens/icon", built: true },
       { label: "レイアウト・スペーシング", path: "/tokens/layout-spacing", built: true },
-      { label: "押せる範囲(ターゲットサイズ)", path: "/tokens/target-size", built: true },
       { label: "レスポンシブデザイン", path: "/tokens/adaptive", built: true },
       { label: "シェイプ・コーナーラジウス", path: "/tokens/shape", built: true },
       { label: "エレベーション・階層表現", path: "/tokens/elevation", built: true },
@@ -106,6 +105,7 @@ const NAV_SECTIONS = [
     title: "Actions",
     items: [
       { label: "ボタン", path: "/components/actions/button", built: true },
+      { label: "ターゲットサイズ", path: "/tokens/target-size", built: true },
       { label: "インタラクション状態", path: "/tokens/interaction-states", built: true },
       { label: "フローティングアクションボタン", path: "/components/actions/fab", built: true },
       { label: "リンク", path: "/components/actions/link", built: true },
@@ -826,10 +826,6 @@ const PAGE_INDEX = {
   "label": "レイアウト・スペーシング",
   "lead": "余白の刻み、画面の幅に応じたレイアウトの切り替え、要素のまとめ方の決まり"
  },
- "/tokens/target-size": {
-  "label": "押せる範囲(ターゲットサイズ)",
-  "lead": "指やポインターで押せる範囲(ターゲット)の大きさと、隣との間隔の基準"
- },
  "/tokens/adaptive": {
   "label": "レスポンシブデザイン",
   "lead": "同じ内容のまま、画面の広さや向き、ウィンドウの大きさに合わせてレイアウトを組み替える考え方"
@@ -845,6 +841,10 @@ const PAGE_INDEX = {
  "/components/actions/button": {
   "label": "ボタン",
   "lead": "押すとその場で処理(保存・送信・削除など)を実行するコンポーネント"
+ },
+ "/tokens/target-size": {
+  "label": "ターゲットサイズ",
+  "lead": "指やポインターで押せる範囲(ターゲット)の大きさと、隣との間隔の基準"
  },
  "/tokens/interaction-states": {
   "label": "インタラクション状態",
@@ -1177,7 +1177,7 @@ const ActionsButtonPage = (function () {
 
 /**
  * コンポーネントレイヤー「Actions / ボタン」ページ。
- * 2026-11-28 ⑩本人最終レビューNo.016: 「押せる範囲の大きさ」は新しいページ「押せる範囲(ターゲットサイズ)」(/tokens/target-size)へ、「状態」は「インタラクション状態」へ移し、このページは種類・優先度・特別な役割のボタンを扱う。
+ * 2026-11-28 ⑩本人最終レビューNo.016: 「押せる範囲の大きさ」は新しいページ「ターゲットサイズ」(/tokens/target-size)へ、「状態」は「インタラクション状態」へ移し、このページは種類・優先度・特別な役割のボタンを扱う。
  * (以下は当時の記録)当初は「押せる範囲」の内容のみだったが、ボタンに関する記載は
  * アクセシビリティ以外にも複数あるため、コンテンツエリア内にセグメンテッドコントロールを設け、
  * 「アクセシビリティ / 種類・優先度 / 状態」の3つを切り替えて比較できるようにしている。
@@ -1465,11 +1465,10 @@ const SPLITS = [
 
 /* まず押さえる要点(2026-11 ⑦本人レビュー。レビュー表M列の案。根拠が「AI解釈」のものはこのサイトの解釈) */
 const KP = [
-  { n: 1, t: "押せる範囲は44pt・48dpを基準に", d: "詳しくは「押せる範囲(ターゲットサイズ)」", who: "Apple・Google" },
-  { n: 2, t: "取りやめるボタンは「キャンセル」と書き、既定のボタンにしない", d: "", who: "Apple" },
-  { n: 3, t: "まず操作の意味を決め、次に目立たせ方を選ぶ", d: "役割(Apple)と優先度(Google)は両立する", who: "AI解釈" },
-  { n: 4, t: "削除のような操作は目立たせすぎない", d: "選ばれやすくても目立つ見た目にしない", who: "Apple" },
-  { n: 5, t: "主な操作と副次的な操作を見分けられるように", d: "主な操作に専用の色を当てる", who: "NN group" },
+  { n: 1, t: "取りやめるボタンは「キャンセル」と書き、既定のボタンにしない", d: "", who: "Apple" },
+  { n: 2, t: "まず操作の意味を決め、次に目立たせ方を選ぶ", d: "役割(Apple)と優先度(Google)は両立する", who: "AI解釈" },
+  { n: 3, t: "削除のような操作は目立たせすぎない", d: "選ばれやすくても目立つ見た目にしない", who: "Apple" },
+  { n: 4, t: "主な操作と副次的な操作を見分けられるように", d: "主な操作に専用の色を当てる", who: "NN group" },
 ];
 
 /* 良い例・悪い例の図(2026-11 ⑦本人レビュー。レビュー表M列の案。図は概念図) */
@@ -1703,7 +1702,7 @@ function ActionsButtonPage() {
           <SpecialButtons />
 
           <h2 style={styles.diagramTitle}>四系列デザインシステム比較</h2>
-          <p style={{ fontSize: 12.5, lineHeight: 1.7, color: "#454C78", margin: "-4px 0 12px" }}>ここでは<strong>種類・優先度</strong>(見た目の分け方)を比べる。<strong>押せる範囲の大きさ</strong>(何pt・dp・pxか)は、ボタン以外にも共通するので<PageLink to="/tokens/target-size">押せる範囲(ターゲットサイズ)</PageLink>のページに、<strong>状態</strong>(押せる・押した・使えない・処理中など)は、ボタン以外にも共通するので<PageLink to="/tokens/interaction-states">インタラクション状態</PageLink>のページにまとめた。</p>
+          <p style={{ fontSize: 12.5, lineHeight: 1.7, color: "#454C78", margin: "-4px 0 12px" }}>ここでは<strong>種類・優先度</strong>(見た目の分け方)を比べる。<strong>押せる範囲の大きさ</strong>(何pt・dp・pxか)は、ボタン以外にも共通するので<PageLink to="/tokens/target-size">ターゲットサイズ</PageLink>のページに、<strong>状態</strong>(押せる・押した・使えない・処理中など)は、ボタン以外にも共通するので<PageLink to="/tokens/interaction-states">インタラクション状態</PageLink>のページにまとめた。</p>
 
           <ButtonTabContent tabId="styles" />
 
@@ -1718,7 +1717,7 @@ function ActionsButtonPage() {
             <span>最終確認: 2026-11</span>
             <span>更新方針: 一次情報の変更を定期確認 → AIが下書き → 人が承認</span>
             <span style={{ marginTop: 4 }}>
-              状態の見た目(重ね色の不透明度など)の詳しい比較は「インタラクション状態」ページ、押せる範囲の大きさと間隔は「押せる範囲(ターゲットサイズ)」ページを参照。
+              状態の見た目(重ね色の不透明度など)の詳しい比較は「インタラクション状態」ページ、押せる範囲の大きさと間隔は「ターゲットサイズ」ページを参照。
             </span>
           </div>
         </div>
@@ -1871,7 +1870,7 @@ const SOURCES = [
     position: "ボタンと同じ一般の基準を適用",
     size: "―(FAB固有の規定なし。一般の基準はアクセシビリティの欄を参照)",
     stance:
-      <>WCAGはボタンの形や配置(浮いているか)を区別せず、押せる要素すべてに同じターゲットサイズの基準を適用する。<Hl>レベルAA(2.5.8)は24×24px以上、レベルAAA(2.5.5)は44×44pxを求める</Hl>(どちらも例外あり。詳細は「押せる範囲(ターゲットサイズ)」ページ参照)。例外: 2.5.8(AA)の例外は5つ: ①間隔(24px未満なら、中心に描いた直径24pxの円が隣と重ならない)、②同じ機能の十分な大きさの代替がある、③文中のリンクなど、④ユーザーエージェントが大きさを決めている、⑤その大きさや配置に意味があり欠かせない。2.5.5(AAA)にも例外がある。FAB特有の規定はない。</>,
+      <>WCAGはボタンの形や配置(浮いているか)を区別せず、押せる要素すべてに同じターゲットサイズの基準を適用する。<Hl>レベルAA(2.5.8)は24×24px以上、レベルAAA(2.5.5)は44×44pxを求める</Hl>(どちらも例外あり。詳細は「ターゲットサイズ」ページ参照)。例外: 2.5.8(AA)の例外は5つ: ①間隔(24px未満なら、中心に描いた直径24pxの円が隣と重ならない)、②同じ機能の十分な大きさの代替がある、③文中のリンクなど、④ユーザーエージェントが大きさを決めている、⑤その大きさや配置に意味があり欠かせない。2.5.5(AAA)にも例外がある。FAB特有の規定はない。</>,
     exceptions:
       <NoData>記載なし</NoData>,
     pourDetail: "操作可能(Operable) ― 入力方法(2.5)の達成基準。",
@@ -2350,7 +2349,7 @@ const SOURCES = [
     colorCue: { mark: "○", note: "推奨(下線やアイコンなど視覚的な手がかりを追加)" },
     wordingCue: { mark: "○", note: "推奨(具体的な行き先を示す文言。数値基準はなし)" },
     visitedCue: { mark: "―", note: "明記なし" },
-    tapArea: { mark: "○", note: "既定44×44pt・最小28×28pt(iOS/iPadOS。操作できる要素全般の原則で、リンク専用の記載はない。「押せる範囲(ターゲットサイズ)」ページと同じ)" },
+    tapArea: { mark: "○", note: "既定44×44pt・最小28×28pt(iOS/iPadOS。操作できる要素全般の原則で、リンク専用の記載はない。「ターゲットサイズ」ページと同じ)" },
     illustration: () => (
       <span style={{ color: "#2F6FED", fontWeight: 600, fontSize: 12 }}>詳しく見る</span>
     ),
@@ -2407,7 +2406,7 @@ const SOURCES = [
     colorCue: { mark: "○", note: "必須: 色だけで見分けさせない。色だけで区別するなら、周りの文字とのコントラスト比3:1以上が必要(1.4.1の達成方法G183)。いちばん確実なのは下線" },
     wordingCue: { mark: "△", note: "AA=周囲の文脈込みでOK / AAA=リンク単体で目的が分かる文言が必須" },
     visitedCue: { mark: "―", note: "直接の基準なし" },
-    tapArea: { mark: "△", note: "24×24px(AA)/44×44px(AAA)。文中のリンクは例外(ほかにも例外あり。「押せる範囲(ターゲットサイズ)」ページを参照)" },
+    tapArea: { mark: "△", note: "24×24px(AA)/44×44px(AAA)。文中のリンクは例外(ほかにも例外あり。「ターゲットサイズ」ページを参照)" },
     illustration: () => (
       <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
@@ -7852,7 +7851,7 @@ const SOURCES = [
     term: "Disclosure control(開示三角形・開示ボタン)",
     color: "#C2542A",
     position: <>ビューやリストに関連する情報・機能を表示・非表示するコンポーネント。<Hl>開示三角形と開示ボタンの2種類</Hl></>,
-    size: "Disclosure controlsのページにサイズの規定はない。目安はAppleの一般の押せる範囲(iOS/iPadOSで既定44pt・最小28pt。「押せる範囲(ターゲットサイズ)」ページ)(AI解釈)。",
+    size: "Disclosure controlsのページにサイズの規定はない。目安はAppleの一般の押せる範囲(iOS/iPadOSで既定44pt・最小28pt。「ターゲットサイズ」ページ)(AI解釈)。",
     colorInfo: <NoData>記載なし</NoData>,
     stance:
       "詳細を必要になるまで隠しておくために使う。よく使うコントロールを上に置いていつも見せ、高度な機能は既定で隠すと、選択肢に圧倒されずに大事な情報を見つけられる。開示三角形は、ビューやリストに関連する情報・機能を表示・非表示にし、隠れているときは内側を、見えているときは下を向く。何が表示・非表示になるかが分かるラベル(例:「詳細オプション」)を付ける。開示ボタンは、特定のコントロールに関連する機能を表示・非表示にする(macOSの保存シートなど)。隠れているときは下を、見えているときは上を向く。内容の近くに置き、1つのビューに1つまでにする(複数あると分かりにくいため)。",
@@ -11144,7 +11143,7 @@ const SOURCES = [
     term: "List(Lists and tables)",
     color: "#C2542A",
     position: <>グループや階層に分かれたデータを、<Hl>行の形で並べて見せる</Hl>コンポーネント。選択・追加・削除・並べ替えにも対応できる</>,
-    size: "Lists and tablesのページにリスト固有の数値(pt)はない。目安はAppleの一般の押せる範囲(iOS/iPadOSで既定44pt・最小28pt。「押せる範囲(ターゲットサイズ)」ページ)(AI解釈)。",
+    size: "Lists and tablesのページにリスト固有の数値(pt)はない。目安はAppleの一般の押せる範囲(iOS/iPadOSで既定44pt・最小28pt。「ターゲットサイズ」ページ)(AI解釈)。",
     colorInfo: <span><NoData>記載なし。</NoData>macOSには、行の背景色を交互に変えて大きな表を使いやすくする枠付きのスタイルがある。</span>,
     stance:
       <>行の形は<Hl>文字を読みやすく、ざっと見るのに向く</Hl>。長い内容はタイトルだけを並べ、詳細の画面で見せる。大きさがばらばらの項目や画像が多いならコレクションを検討する。項目を選ぶ前に編集モードに入る。末尾に開示インジケーターがある表には、索引(アルファベットの縦並び)を付けない(誤操作しやすいため)。</>,
@@ -13046,11 +13045,11 @@ const TAG_INDEX = [
   {"group": "Foundation", "label": "文章・UXライティング", "path": "/tokens/writing", "principles": ["知覚可能(POUR)", "操作可能(POUR)", "理解可能(POUR)"], "processes": ["デザインの基礎", "エラー・確認", "入力・フォーム"]},
   {"group": "Foundation", "label": "アイコン", "path": "/tokens/icon", "principles": ["知覚可能(POUR)", "操作可能(POUR)", "理解可能(POUR)", "堅牢(POUR)"], "processes": ["デザインの基礎"]},
   {"group": "Foundation", "label": "レイアウト・スペーシング", "path": "/tokens/layout-spacing", "principles": ["知覚可能(POUR)", "操作可能(POUR)"], "processes": ["デザインの基礎", "情報の整理・一覧"]},
-  {"group": "Foundation", "label": "押せる範囲(ターゲットサイズ)", "path": "/tokens/target-size", "principles": ["操作可能(POUR)"], "processes": ["操作方法(タッチ・キーボード)"]},
   {"group": "Foundation", "label": "レスポンシブデザイン", "path": "/tokens/adaptive", "principles": ["知覚可能(POUR)"], "processes": ["デザインの基礎"]},
   {"group": "Foundation", "label": "シェイプ・コーナーラジウス", "path": "/tokens/shape", "principles": ["知覚可能(POUR)", "操作可能(POUR)"], "processes": ["デザインの基礎", "見つけやすさ・初めての案内"]},
   {"group": "Foundation", "label": "エレベーション・階層表現", "path": "/tokens/elevation", "principles": ["知覚可能(POUR)", "操作可能(POUR)"], "processes": ["デザインの基礎"]},
   {"group": "Actions", "label": "ボタン", "path": "/components/actions/button", "principles": ["知覚可能(POUR)", "操作可能(POUR)"], "processes": ["操作方法(タッチ・キーボード)"]},
+  {"group": "Actions", "label": "ターゲットサイズ", "path": "/tokens/target-size", "principles": ["操作可能(POUR)"], "processes": ["操作方法(タッチ・キーボード)"]},
   {"group": "Actions", "label": "インタラクション状態", "path": "/tokens/interaction-states", "principles": ["知覚可能(POUR)", "操作可能(POUR)", "堅牢(POUR)"], "processes": ["デザインの基礎", "操作方法(タッチ・キーボード)"]},
   {"group": "Actions", "label": "フローティングアクションボタン", "path": "/components/actions/fab", "principles": ["操作可能(POUR)"], "processes": ["操作方法(タッチ・キーボード)"]},
   {"group": "Actions", "label": "リンク", "path": "/components/actions/link", "principles": ["知覚可能(POUR)", "操作可能(POUR)", "理解可能(POUR)"], "processes": ["ナビゲーション"]},
@@ -14713,7 +14712,7 @@ const DRAWER_SOURCES = [
     position:
       <>「ドロワー」専用の型はなく、後ろを操作できなくするドロワーは、<Hl>ダイアログ(モーダル)として作る</Hl></>,
     size:
-      "専用の数値基準はなく、一般のターゲットサイズの基準がかかる。2.5.8(レベルAA)は24×24px以上、2.5.5(レベルAAA)は44×44px(どちらも例外あり。詳しくは「押せる範囲(ターゲットサイズ)」ページ)。",
+      "専用の数値基準はなく、一般のターゲットサイズの基準がかかる。2.5.8(レベルAA)は24×24px以上、2.5.5(レベルAAA)は44×44px(どちらも例外あり。詳しくは「ターゲットサイズ」ページ)。",
     colorInfo:
       "1.4.11(非テキストのコントラスト)により、閉じるボタンや選択状態を示す見た目は3:1以上のコントラスト比にする。",
     glossary: [
@@ -15409,7 +15408,7 @@ const SOURCES = [
     color: "#A3821F",
     position: <>ナビゲーションのリンクのまとまりを、<Hl>1つの領域(目印)として支援技術に伝える</Hl></>,
     size:
-      "専用の数値基準はなく、一般のターゲットサイズの基準がかかる。2.5.8(レベルAA)は24×24px以上、2.5.5(レベルAAA)は44×44px(どちらも例外あり。詳しくは「押せる範囲(ターゲットサイズ)」ページ)。",
+      "専用の数値基準はなく、一般のターゲットサイズの基準がかかる。2.5.8(レベルAA)は24×24px以上、2.5.5(レベルAAA)は44×44px(どちらも例外あり。詳しくは「ターゲットサイズ」ページ)。",
     colorInfo:
       "1.4.11(非テキストのコントラスト)により、選択中の項目を示す見た目は3:1以上のコントラスト比にする。",
     glossary: [
@@ -17517,7 +17516,7 @@ const SOURCES = [
     count:
       <NoData>記載なし</NoData>,
     size:
-      "専用の数値基準はなく、一般のターゲットサイズの基準がかかる。2.5.8(レベルAA)は24×24px以上、2.5.5(レベルAAA)は44×44px(どちらも例外あり。詳しくは「押せる範囲(ターゲットサイズ)」ページ)。",
+      "専用の数値基準はなく、一般のターゲットサイズの基準がかかる。2.5.8(レベルAA)は24×24px以上、2.5.5(レベルAAA)は44×44px(どちらも例外あり。詳しくは「ターゲットサイズ」ページ)。",
     colorInfo:
       "1.4.11(非テキストのコントラスト)により、選択中のタブを示す下線や背景などは3:1以上のコントラスト比にする。",
     glossary: [
@@ -19462,7 +19461,7 @@ const SOURCES = [
     states:
       <span>4.1.2により、<Hl>状態(オン・オフ・不定)</Hl>が支援技術に伝わる必要がある。</span>,
     size:
-      <span>専用の数値基準はなく、WCAG 2.2で加わった一般のターゲットサイズの基準がかかる。<Hl>2.5.8(レベルAA)は最低24×24px</Hl>、<Hl>2.5.5(レベルAAA、拡張基準)は44×44px</Hl>(どちらも例外あり。詳しくは「押せる範囲(ターゲットサイズ)」ページ)。押せる要素全般の基準で、チェックボックス固有ではない。</span>,
+      <span>専用の数値基準はなく、WCAG 2.2で加わった一般のターゲットサイズの基準がかかる。<Hl>2.5.8(レベルAA)は最低24×24px</Hl>、<Hl>2.5.5(レベルAAA、拡張基準)は44×44px</Hl>(どちらも例外あり。詳しくは「ターゲットサイズ」ページ)。押せる要素全般の基準で、チェックボックス固有ではない。</span>,
     colorInfo:
       <span>1.4.11(非テキストのコントラスト、レベルAA)により、境界線や状態を示す見た目は、隣の色と3:1以上にする。1.4.1(色の用途、レベルA)により、<Hl>色だけで選択状態を示さない</Hl>。</span>,
     stance:
@@ -22574,7 +22573,7 @@ const SOURCES = [
     color: "#A3821F",
     position: "状態と「1つだけ選べること」を支援技術に正しく伝える",
     size:
-      "専用の数値基準はなく、WCAG 2.2の一般のターゲットサイズの基準がかかる。2.5.8(レベルAA)は24×24px以上、2.5.5(レベルAAA)は44×44px(どちらも例外あり。詳しくは「押せる範囲(ターゲットサイズ)」ページ)。",
+      "専用の数値基準はなく、WCAG 2.2の一般のターゲットサイズの基準がかかる。2.5.8(レベルAA)は24×24px以上、2.5.5(レベルAAA)は44×44px(どちらも例外あり。詳しくは「ターゲットサイズ」ページ)。",
     colorInfo:
       "1.4.11(非テキストのコントラスト)により、選択を示す塗った円などは、周りと3:1以上にする。1.4.1により、色だけで選択状態を示さない。",
     stance:
@@ -23305,7 +23304,7 @@ const SOURCES = [
     color: "#C2542A",
     position: <><Hl>1つだけを選ぶ「Pop-upボタン」</Hl>と、関連する操作をまとめる「Pull-downボタン」に分かれる</>,
     size:
-      "Pop-up buttonsのページにサイズの規定はない(ネイティブのコントロールとしてシステムが描く)。目安はAppleの一般の押せる範囲(iOS/iPadOSで既定44pt・最小28pt。「押せる範囲(ターゲットサイズ)」ページ)(AI解釈)。",
+      "Pop-up buttonsのページにサイズの規定はない(ネイティブのコントロールとしてシステムが描く)。目安はAppleの一般の押せる範囲(iOS/iPadOSで既定44pt・最小28pt。「ターゲットサイズ」ページ)(AI解釈)。",
     colorInfo: <NoData>記載なし</NoData>,
     stance:
       "Pop-upボタンは、1つだけを選ぶ平らな選択肢のリストを出し、選んだ内容をラベルに反映できる。Pull-downボタンは、ボタンの目的に関わる操作のメニューを出すもので、選択より操作の実行に近い。メニューを開かなくても選択肢をある程度予測できるよう、説明的なラベルを付ける。",
@@ -24719,7 +24718,7 @@ const SOURCES = [
     color: "#A3821F",
     position: "形を問わず、状態を支援技術に正しく伝える",
     size:
-      "専用のサイズの規定はなく、WCAG 2.2の一般のターゲットサイズの基準がかかる。2.5.8(レベルAA)は24×24px以上、2.5.5(レベルAAA)は44×44px(どちらも例外あり。詳しくは「押せる範囲(ターゲットサイズ)」ページ)。",
+      "専用のサイズの規定はなく、WCAG 2.2の一般のターゲットサイズの基準がかかる。2.5.8(レベルAA)は24×24px以上、2.5.5(レベルAAA)は44×44px(どちらも例外あり。詳しくは「ターゲットサイズ」ページ)。",
     colorInfo:
       "1.4.11(非テキストのコントラスト)により、トラックやつまみの境界と状態は周りと3:1以上にする。1.4.1により、色だけでオン・オフを示さない。",
     glossary: [
@@ -27015,7 +27014,7 @@ const SOURCES = [
     term: "Text field(複数行はText view)",
     color: "#C2542A",
     position: <><Hl>1行(または複数行)のテキストを入力・編集させる</Hl>標準コントロール</>,
-    size: <span><NoData>数値基準なし。</NoData>押せる範囲は、ほかのコンポーネントと同じ既定44×44pt・最小28×28pt(iOS・iPadOS)が目安(「押せる範囲(ターゲットサイズ)」ページを参照)。</span>,
+    size: <span><NoData>数値基準なし。</NoData>押せる範囲は、ほかのコンポーネントと同じ既定44×44pt・最小28×28pt(iOS・iPadOS)が目安(「ターゲットサイズ」ページを参照)。</span>,
     stance:
       "1行の文字を入力・編集できる長方形の領域。空のときはプレースホルダー(「メールアドレス」など)で目的を示せる。プレースホルダーは入力を始めると消えるため、目的を思い出せるよう別にラベルを置くとよい。欄が多いときは間隔をそろえ、できるだけ縦に積み、幅をそろえる。エラーの出し方は入力の決まり(Entering data)で扱う(「エラー表示」「バリデーション」ページを参照)。",
     exceptions:
@@ -28753,7 +28752,7 @@ const TokensAdaptivePage = (function () {
  * ナビゲーションの形(タブバー → サイドバー)だけを変える」という原則を示す。W3Cは広さそのものではなく、
  * 狭くしても(320px)・向きを変えても情報と機能が失われないことを求め、NN groupはWebの
  * ブレークポイントの目安(500/1200/1400px)と、切り替えで起きる典型的な変化を示す。
- * 余白の値やウィンドウサイズクラスの境界値そのものは「レイアウト・スペーシング」ページで扱う。
+ * 余白の値は「レイアウト・スペーシング」ページで扱う。切り替える幅の境界の比較図は、2026-11-29にレイアウト・スペーシングからこのページへ移した。
  *
  * Apple(HIG Layout・Tab bars・Split views)はHIGのページデータ(JSON)を直接取得して確認(2026-10)。
  * Google(Canonical layouts・Build adaptive navigation)はAndroid Developersの本文を直接確認(2026-10)。
@@ -28793,7 +28792,7 @@ const SOURCES = [
     doc: "Material Design 3 ― Adaptive design / Canonical layouts(Android Developers)",
     color: "#2F7D6E",
     position: <>ウィンドウサイズクラスごとに、<Hl>ナビゲーションとペインの数を切り替える</Hl>。よく使う形は3つのカノニカルレイアウト(下の節)</>,
-    size: "幅か高さがCompactならタブバー、それ以外はナビゲーションレール(Jetpack Composeの既定)。リスト・詳細は、Expanded幅で2ペイン、Medium・Compact幅で1ペイン。境界の幅(600・840dpなど)は「レイアウト・スペーシング」ページ。",
+    size: "幅か高さがCompactならタブバー、それ以外はナビゲーションレール(Jetpack Composeの既定)。リスト・詳細は、Expanded幅で2ペイン、Medium・Compact幅で1ペイン。境界の幅(600・840・1200・1600dp)は上の比較図。",
     colorInfo: "広さが変わっても状態を保つ。狭くなったら詳細を残してリストを隠し、広くなったらリストも並べて、表示中の項目を選択中にする。",
     stance: "カノニカルレイアウトは、スマートフォンから折りたたみ端末・ChromeOSまで実績のある汎用の形。広い画面でレールにするのは、両手で持ったとき左右の端に手が届きやすいため。",
     exceptions:
@@ -29197,6 +29196,54 @@ function BigChanges() {
   );
 }
 
+/* 四系列比較図: レイアウトを切り替える幅の境界(2026-11-29 チャットでの指示で、レイアウト・スペーシングのページから移した) */
+function BreakpointChart() {
+  const x0 = 96, x1 = 530, max = 1800;
+  const X = (v) => x0 + (Math.min(v, max) / max) * (x1 - x0);
+  const bands = [
+    { from: 0, to: 600, label: "Compact" },
+    { from: 600, to: 840, label: "Medium" },
+    { from: 840, to: 1200, label: "Expanded" },
+    { from: 1200, to: 1600, label: "Large" },
+    { from: 1600, to: 1800, label: "XL" },
+  ];
+  const shades = ["#2F7D6E", "#4F9486", "#72AB9F", "#97C2B8", "#BCD9D2"];
+  const ticks = [0, 320, 500, 600, 840, 1200, 1400, 1600];
+  const font = "'Jost', 'Noto Sans JP', sans-serif";
+  return (
+    <svg viewBox="0 0 540 178" width="100%" style={{ maxWidth: 640, display: "block", margin: "0 auto" }} role="img" aria-label="レイアウトを切り替える幅の境界の比較図">
+      {ticks.map((t) => (
+        <g key={t}>
+          <line x1={X(t)} x2={X(t)} y1="8" y2="150" stroke="#E1E3F0" strokeWidth="1" />
+          <text x={X(t)} y={[500, 1400].includes(t) ? 172 : 162} fontSize="8.5" fill="#666D93" textAnchor="middle" fontFamily="'IBM Plex Mono', monospace">{t}</text>
+        </g>
+      ))}
+      <text x="0" y="24" fontSize="11.5" fill="#171B36" fontWeight="600" fontFamily={font}>Apple</text>
+      <rect x={X(0)} y="14" width={X(1800) - X(0)} height="14" rx="3" fill="#C2542A" opacity="0.15" />
+      <text x={X(0) + 6} y="24.5" fontSize="9.5" fill="#454C78" fontFamily={font}>compact / regular をシステムが判定(HIGに境界値の記載なし)</text>
+      <text x="0" y="58" fontSize="11.5" fill="#171B36" fontWeight="600" fontFamily={font}>Google</text>
+      {bands.map((b, i) => (
+        <g key={b.label}>
+          <rect x={X(b.from)} y="48" width={X(b.to) - X(b.from) - 1} height="14" fill={shades[i]} />
+          <text x={(X(b.from) + X(b.to)) / 2} y="58.5" fontSize="8.5" fill={i < 2 ? "#FFFFFF" : "#171B36"} textAnchor="middle" fontFamily={font}>{b.label}</text>
+        </g>
+      ))}
+      <text x="0" y="92" fontSize="11.5" fill="#171B36" fontWeight="600" fontFamily={font}>W3C</text>
+      <line x1={X(320)} x2={X(320)} y1="78" y2="100" stroke="#A3821F" strokeWidth="2" />
+      <circle cx={X(320)} cy="89" r="4" fill="#A3821F" />
+      <text x={X(320) + 8} y="92.5" fontSize="9.5" fill="#454C78" fontFamily={font}>320px でも2方向スクロールなし(1.4.10)</text>
+      <text x="0" y="126" fontSize="11.5" fill="#171B36" fontWeight="600" fontFamily={font}>NN group</text>
+      {[[0, 500, "XS"], [500, 1200, "S"], [1200, 1400, "M"], [1400, 1800, "L"]].map(([f, t, l], i) => (
+        <g key={l}>
+          <rect x={X(f)} y="116" width={X(t) - X(f) - 1} height="14" fill="#7A4F7E" fillOpacity={0.85 - i * 0.18} />
+          <text x={(X(f) + X(t)) / 2} y="126.5" fontSize="8.5" fill={i < 2 ? "#FFFFFF" : "#171B36"} textAnchor="middle" fontFamily={font}>{l}</text>
+        </g>
+      ))}
+      <text x={X(0)} y="143" fontSize="8.5" fill="#666D93" fontFamily={font}>Webのよく使う目安(500・1200・1400px。標準はなく、実際は2〜3個で足りることが多い)</text>
+    </svg>
+  );
+}
+
 function InfoBox({ label, accent, children }) {
   return (
     <div style={{ ...styles.infoBox, ...(accent ? { borderLeftColor: accent } : {}) }}>
@@ -29267,7 +29314,7 @@ function TokensAdaptivePage() {
           <SummaryCard keyPoints={KP}
             imageLabel="同じ内容を、画面の広さに合わせて組み替える(概念図)"
             image={<><ReflowSwatch /></>}
-            imageNote={<>狭い画面では下のナビゲーションと1列、広くなるにつれて横のナビゲーションと複数の区画(ペイン)に組み替える。内容と機能は同じまま、見せ方だけを変えるのが基本だ。ブレークポイントの値や余白は「レイアウト・スペーシング」ページを参照。</>}
+            imageNote={<>狭い画面では下のナビゲーションと1列、広くなるにつれて横のナビゲーションと複数の区画(ペイン)に組み替える。内容と機能は同じまま、見せ方だけを変えるのが基本だ。切り替える幅の境界は下の比較図、余白は「レイアウト・スペーシング」ページを参照。</>}
             lead={LEAD}
             rows={ABOUT}
           />
@@ -29277,6 +29324,12 @@ function TokensAdaptivePage() {
           <RespVsAdapt />
 
 
+
+          <div style={{ marginBottom: 22 }}>
+            <h2 style={styles.diagramTitle}>四系列比較図 ― レイアウトを切り替える幅の境界(dp / px)</h2>
+            <BreakpointChart />
+            <p style={styles.chartNote}>Googleの帯はウィンドウサイズクラス(幅)の区分、NN groupの帯はWebのブレークポイントのよく使う目安だ。W3Cの320pxはレイアウトの境界ではなく、この幅でも内容を読めることを求める値だ。単位(dp・pt・px)は厳密には異なるが、いずれも画面の密度に依存しない論理的な単位だ。</p>
+          </div>
 
           <div style={{ marginBottom: 22 }}>
             <h2 style={styles.diagramTitle}>四系列比較図 ― 画面の広さが変わると、何が変わるか</h2>
@@ -32637,7 +32690,7 @@ const SOURCES = [
     exceptions:
       <NoData>記載なし</NoData>,
     accessibility:
-      <span><NoData>記載なし。</NoData>タッチを「もう1つの方法」とし、ボタンやナビゲーションなどのはっきりした操作を補うものとする点は、W3Cと同じ方向。押せる範囲の最小(48dp)は「押せる範囲(ターゲットサイズ)」ページを参照。</span>,
+      <span><NoData>記載なし。</NoData>タッチを「もう1つの方法」とし、ボタンやナビゲーションなどのはっきりした操作を補うものとする点は、W3Cと同じ方向。押せる範囲の最小(48dp)は「ターゲットサイズ」ページを参照。</span>,
     useCases: [
       "ドラッグやスワイプでは、要素を指の動きに直接ついてこさせる",
       "シートの端をのぞかせるなど、見た目でジェスチャーができることを示す",
@@ -33843,7 +33896,7 @@ const SOURCES = [
     color: "#2F7D6E",
     position: "使える幅を5段階のウィンドウサイズクラスに分け、区分ごとにレイアウト(1ペイン/2ペインなど)を切り替える",
     size: <><Hl>画面端16dp(Compact)・24dp(それ以外)、ペインの間24dp</Hl>。幅の決まったペインはExpanded 360dp・Large以上412dp(上の図)。</>,
-    colorInfo: <>幅の境界は<Hl>600・840・1200・1600dp</Hl>(上の比較図)。高さがCompact(480dp未満)なら、幅がMediumでも2ペインは避ける。</>,
+    colorInfo: <>幅の境界は<Hl>600・840・1200・1600dp</Hl>(比較図は「レスポンシブデザイン」のページ)。高さがCompact(480dp未満)なら、幅がMediumでも2ペインは避ける。</>,
     structure: "線・区切り線・影で囲む明示的なまとめ方と、近さと空きで示す暗黙のまとめ方がある。",
     stance:
       <>サイズクラスはアプリが実際に使えるウィンドウの大きさで決まり、分割画面や折りたたみで変わる。<Hl>「タブレットかどうか」の判定には使わない</Hl>。Large・Extra-largeは、デスクトップや外部ディスプレイのために後から加えた区分。</>,
@@ -33883,7 +33936,7 @@ const SOURCES = [
     stance:
       <><Hl>余白の大きさや列数は指定しない</Hl>。結果としての使いやすさ(狭い幅で組み替わる・近づけすぎない・構造でも伝える)を求める。</>,
     exceptions:
-      "1.4.10は、地図・図・動画・ゲーム・データ表など2次元の配置が欠かせない部分を除外。2.5.8の例外は5つ(詳しくは「押せる範囲(ターゲットサイズ)」ページ)。",
+      "1.4.10は、地図・図・動画・ゲーム・データ表など2次元の配置が欠かせない部分を除外。2.5.8の例外は5つ(詳しくは「ターゲットサイズ」ページ)。",
     accessibility: "知覚可能(1.4.10・1.3.1)・操作可能(2.5.8)。",
     useCases: [
       "幅320pxで横スクロールが出ないか確かめる",
@@ -33941,47 +33994,6 @@ function ProximitySwatch() {
   );
 }
 
-/* 四系列比較図: レイアウトを切り替える幅の境界 */
-function BreakpointChart() {
-  const x0 = 96, x1 = 530, max = 1800;
-  const X = (v) => x0 + (Math.min(v, max) / max) * (x1 - x0);
-  const bands = [
-    { from: 0, to: 600, label: "Compact" },
-    { from: 600, to: 840, label: "Medium" },
-    { from: 840, to: 1200, label: "Expanded" },
-    { from: 1200, to: 1600, label: "Large" },
-    { from: 1600, to: 1800, label: "XL" },
-  ];
-  const shades = ["#2F7D6E", "#4F9486", "#72AB9F", "#97C2B8", "#BCD9D2"];
-  const ticks = [0, 320, 600, 840, 1200, 1600];
-  const font = "'Jost', 'Noto Sans JP', sans-serif";
-  return (
-    <svg viewBox="0 0 540 172" width="100%" style={{ maxWidth: 640, display: "block", margin: "0 auto" }} role="img" aria-label="レイアウトを切り替える幅の境界の比較図">
-      {ticks.map((t) => (
-        <g key={t}>
-          <line x1={X(t)} x2={X(t)} y1="8" y2="150" stroke="#E1E3F0" strokeWidth="1" />
-          <text x={X(t)} y="164" fontSize="9.5" fill="#666D93" textAnchor="middle" fontFamily="'IBM Plex Mono', monospace">{t}</text>
-        </g>
-      ))}
-      <text x="0" y="24" fontSize="11.5" fill="#171B36" fontWeight="600" fontFamily={font}>Apple</text>
-      <rect x={X(0)} y="14" width={X(1800) - X(0)} height="14" rx="3" fill="#C2542A" opacity="0.15" />
-      <text x={X(0) + 6} y="24.5" fontSize="9.5" fill="#454C78" fontFamily={font}>compact / regular をシステムが判定(HIGに境界値の記載なし)</text>
-      <text x="0" y="58" fontSize="11.5" fill="#171B36" fontWeight="600" fontFamily={font}>Google</text>
-      {bands.map((b, i) => (
-        <g key={b.label}>
-          <rect x={X(b.from)} y="48" width={X(b.to) - X(b.from) - 1} height="14" fill={shades[i]} />
-          <text x={(X(b.from) + X(b.to)) / 2} y="58.5" fontSize="8.5" fill={i < 2 ? "#FFFFFF" : "#171B36"} textAnchor="middle" fontFamily={font}>{b.label}</text>
-        </g>
-      ))}
-      <text x="0" y="92" fontSize="11.5" fill="#171B36" fontWeight="600" fontFamily={font}>W3C</text>
-      <line x1={X(320)} x2={X(320)} y1="78" y2="100" stroke="#A3821F" strokeWidth="2" />
-      <circle cx={X(320)} cy="89" r="4" fill="#A3821F" />
-      <text x={X(320) + 8} y="92.5" fontSize="9.5" fill="#454C78" fontFamily={font}>320px でも2方向スクロールなし(1.4.10)</text>
-      <text x="0" y="126" fontSize="11.5" fill="#171B36" fontWeight="600" fontFamily={font}>NN group</text>
-      <text x={X(0) + 6} y="126" fontSize="9.5" fill="#666D93" fontFamily={font}>数値基準なし(幅が変わっても近接によるグループが崩れないこと)</text>
-    </svg>
-  );
-}
 
 /* No.010: 画面の幅ごとの余白(Google)と、Appleの分割ビュー・tvOSのセーフエリアの図 */
 function MarginDiagram() {
@@ -34101,6 +34113,68 @@ function LayoutVisuals() {
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+/* カラム(列)の決まり(2026-11-29 チャットでの指示。M3 Grids、M2 Responsive layout grid、NN group Breakpoints in Responsive Design、Apple HIG Split views、W3C 1.4.10を取得して確認) */
+const COL_ROWS = [
+  { k: "列の数", hig: "列の数の決まりはない。広い画面(iPadOS・macOS)では、スプリットビューで画面を2〜3列の区画に分ける", material: "広い画面ほど列を増やし、狭い画面は列を少なくして集中させる(M3)。具体的な数は旧版のM2で、4列(0〜599dp)・8列(600〜904dp)・12列(905dp以上)", wcag: "列の数の決まりはない。幅320px相当まで狭めても、横スクロールなしで読めるように組み替える(1.4.10。複数の列なら1列に並べ直すのが代表的な方法)", nn: "よく使う目安は、4列(500pxまで)・8列(500〜1200px)・12列(1200px以上)" },
+  { k: "列に載せるもの", hig: "左の列で選んだ項目の中身を、右の列に出す(メールのフォルダ→一覧→本文など)", material: "ナビゲーションのバーやレールを画面の端に置き、残りにペイン(主と補助)を載せる", wcag: null, nn: "画面が狭くなったら、列を畳む(右の列を本文に入れる・別の場所へ移す)" },
+];
+const COL_REFS = [
+  { label: "Google: Grids(M3)", url: "https://m3.material.io/foundations/layout/grids-spacing/grids" },
+  { label: "Google: Responsive layout grid(M2。列数・ガター)", url: "https://m2.material.io/design/layout/responsive-layout-grid.html" },
+  { label: "Apple: Split views", url: "https://developer.apple.com/design/human-interface-guidelines/split-views" },
+  { kind: "sc", level: "AA", label: "1.4.10 リフロー", url: "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html" },
+  { label: "NN group: Breakpoints in Responsive Design", url: "https://www.nngroup.com/articles/breakpoints-in-responsive-design/#toc-four-common-breakpoints-3" },
+];
+
+function ColumnFig() {
+  const F = "Jost, Noto Sans JP";
+  const frame = (x, w, h, n, label, sub) => {
+    const m = w < 80 ? 6 : 10, g = w < 80 ? 3 : 4;
+    const cw = (w - m * 2 - g * (n - 1)) / n;
+    return (
+      <g>
+        <rect x={x} y={14} width={w} height={h} rx="6" fill="#FFFFFF" stroke="#9EA4C4" />
+        {Array.from({ length: n }).map((_, i) => (<rect key={i} x={x + m + i * (cw + g)} y={22} width={cw} height={h - 16} fill="#3A4FCF" fillOpacity="0.13" />))}
+        <text x={x + w / 2} y={14 + h + 14} fontSize="9" fill="#171B36" fontWeight="700" textAnchor="middle" fontFamily={F}>{label}</text>
+        <text x={x + w / 2} y={14 + h + 25} fontSize="7.5" fill="#565D8A" textAnchor="middle" fontFamily={F}>{sub}</text>
+      </g>
+    );
+  };
+  return (
+    <svg viewBox="0 0 420 150" width="100%" style={{ maxWidth: 520, display: "block" }} role="img" aria-label="スマートフォンは4列、タブレットは8列、パソコンは12列のグリッドの図">
+      {frame(10, 64, 100, 4, "4列", "〜599dp(M2)/〜500px(NN)")}
+      {frame(110, 120, 100, 8, "8列", "600〜904dp/500〜1200px")}
+      {frame(260, 150, 100, 12, "12列", "905dp〜/1200px〜")}
+      <text x="10" y="9" fontSize="8" fill="#565D8A" fontFamily={F}>薄い帯=列。列の間がガター、両端の余白がマージン(概念図)</text>
+    </svg>
+  );
+}
+
+function ColumnSection() {
+  const th = { textAlign: "left", fontSize: 11, fontWeight: 700, color: "#565D8A", background: "#F8F9FD", padding: "8px 10px", borderBottom: "1px solid #E1E3F0" };
+  const key = { fontWeight: 700, color: "#454C78", background: "#F8F9FD", padding: "8px 10px", borderBottom: "1px solid #EEF0F7", verticalAlign: "top" };
+  const td = { padding: "8px 10px", borderBottom: "1px solid #EEF0F7", lineHeight: 1.6, verticalAlign: "top" };
+  const cols = [["hig", "Apple"], ["material", "Google"], ["wcag", "W3C"], ["nn", "NN group"]];
+  return (
+    <section style={{ marginBottom: 32 }}>
+      <h2 style={styles.diagramTitle}>カラム(列)の決まり</h2>
+      <p style={styles.lvNote}>画面を縦の列(カラム)に分け、内容をそろえて置くための決まり。<strong>列の数を数字で示しているのはGoogle(旧版M2)とNN groupで、どちらも4・8・12列</strong>。Appleは列の数を決めず、広い画面ではスプリットビューで区画に分ける。W3Cは、狭くしたときに1列などへ組み替えて読めることを求める。図は概念図。</p>
+      <div style={{ background: "#F8F9FD", border: "1px dashed #D5D9EC", borderRadius: 6, padding: 10, margin: "10px 0" }}><ColumnFig /></div>
+      <div style={{ overflowX: "auto", marginBottom: 6 }}>
+        <table style={{ width: "100%", minWidth: 680, borderCollapse: "collapse", tableLayout: "fixed", fontSize: 12, color: "#2E3457" }}>
+          <colgroup><col style={{ width: 110 }} /><col /><col /><col /><col /></colgroup>
+          <thead><tr><th style={th}></th>{cols.map(([c, n]) => (<th key={c} style={th}>{n}</th>))}</tr></thead>
+          <tbody>
+            {COL_ROWS.map((r) => (<tr key={r.k}><td style={key}>{r.k}</td>{cols.map(([c]) => (<td key={c} style={td}>{r[c] || <NoData>記載なし</NoData>}</td>))}</tr>))}
+          </tbody>
+        </table>
+      </div>
+      <p style={{ fontSize: 11.5, lineHeight: 1.65, color: "#454C78", margin: "6px 0 8px" }}><strong>列の幅と列の間(ガター)はGoogle(M2)だけが定める</strong>: 列の幅は割合(%)で決めて画面に合わせて伸び縮みさせ、列の間は幅の区分ごとの固定値にする。広い画面では列の間を広げてよいが、列と同じ幅まで広げない。</p>
+      <div style={{ fontSize: 11, color: "#565D8A" }}><RefList refs={COL_REFS} /></div>
     </section>
   );
 }
@@ -34227,7 +34301,7 @@ const ABOUT = [
 const KP = [
   { n: 1, t: "余白でまとまりを作る", d: "関係のある要素は近づけ、別のグループは間を広げる", who: "NN group" },
   { n: 2, t: "狭めても読めるようにする", d: "幅320pxまで狭めても内容を読める(データの表・地図などは例外)", who: "W3C 1.4.10" },
-  { n: 3, t: "切り替える幅の目安", d: "600・840・1200・1600dp(端末ではなく使える広さで切り替える。詳しくは「レスポンシブデザイン」)", who: "Google。Appleは境界値を示さない" },
+  { n: 3, t: "切り替える幅の目安", d: "600・840・1200・1600dp(端末ではなく使える広さで切り替える。各系列の境界の比較図は「レスポンシブデザイン」)", who: "Google。Appleは境界値を示さない" },
 ];
 
 function TokensLayoutSpacingPage() {
@@ -34261,13 +34335,10 @@ function TokensLayoutSpacingPage() {
 
 
 
-          <div style={{ marginBottom: 22 }}>
-            <h2 style={styles.diagramTitle}>四系列比較図 ― レイアウトを切り替える幅の境界(dp / px)</h2>
-            <BreakpointChart />
-            <p style={styles.chartNote}>Googleの帯はウィンドウサイズクラス(幅)の区分だ。W3Cの320pxはレイアウトの境界ではなく、この幅でも内容を読めることを求める値だ。単位(dp・pt・px)は厳密には異なるが、いずれも画面の密度に依存しない論理的な単位だ。</p>
-          </div>
 
           <LayoutVisuals />
+
+          <ColumnSection />
 
           <PaddingSection />
 
@@ -36336,17 +36407,23 @@ function NestDiagram() {
       </div>
       <div style={styles.nestCol}>
         <div style={{ ...styles.nestHead, color: "#C2542A" }}>Apple ― 外側から順に計算(同心)</div>
-        <svg viewBox="0 0 260 210" style={{ width: "100%", maxWidth: 320 }} role="img" aria-label="Appleの同心の角丸の例">
-          <rect x="4" y="4" width="252" height="200" rx="34" fill="#F8ECE6" stroke="#C2542A" />
-          <text x="130" y="22" fontSize="9" fill="#C2542A" textAnchor="middle" fontFamily={mono}>外枠 R</text>
-          <rect x="16" y="30" width="228" height="162" rx="22" fill="#FFFFFF" stroke="#C2542A" />
-          <text x="130" y="48" fontSize="9" fill="#C2542A" textAnchor="middle" fontFamily={mono}>R − 余白12</text>
-          <rect x="28" y="56" width="204" height="124" rx="10" fill="#F4D9CE" />
-          <text x="130" y="76" fontSize="9" fill="#C2542A" textAnchor="middle" fontFamily={mono}>R − 24</text>
-          <rect x="40" y="132" width="180" height="36" rx="18" fill="#C2542A" opacity="0.85" />
-          <text x="130" y="154" fontSize="8.5" fill="#FFFFFF" textAnchor="middle" fontFamily={mono}>ボタン(カプセルなど)</text>
+        <svg viewBox="0 0 260 210" style={{ width: "100%", maxWidth: 320 }} role="img" aria-label="幅375ptのiPhoneの中サイズのウィジェットで、外側の角丸から余白16ptを引いて内側の角丸を決める例">
+          <rect x="2" y="2" width="256" height="206" rx="20" fill="#F3F6FA" stroke="#C9CDE0" />
+          <text x="130" y="16" fontSize="8.5" fill="#565D8A" textAnchor="middle" fontFamily={mono}>iPhone 画面の幅 375pt</text>
+          <rect x="14" y="26" width="232" height="110" rx="24" fill="#F8ECE6" stroke="#C2542A" />
+          <text x="26" y="41" fontSize="8.5" fill="#C2542A" fontFamily={mono}>ウィジェット(中)329×155pt  R=24(作例)</text>
+          <rect x="30" y="50" width="200" height="70" rx="8" fill="#FFFFFF" stroke="#C2542A" />
+          <text x="130" y="82" fontSize="9" fill="#C2542A" textAnchor="middle" fontFamily={mono}>内側 R=24−16=8</text>
+          <text x="130" y="96" fontSize="8" fill="#454C78" textAnchor="middle" fontFamily={mono}>(余白16pt=標準のマージン)</text>
+          <line x1="14" y1="128" x2="30" y2="128" stroke="#C2542A" /><text x="16" y="146" fontSize="8" fill="#C2542A" fontFamily={mono}>16</text>
+          <rect x="14" y="152" width="232" height="48" rx="24" fill="#F8ECE6" stroke="#C2542A" />
+          <rect x="25" y="163" width="210" height="26" rx="13" fill="#FFFFFF" stroke="#C2542A" />
+          <text x="130" y="180" fontSize="8.5" fill="#C2542A" textAnchor="middle" fontFamily={mono}>狭い余白11pt → 内側 R=24−11=13</text>
         </svg>
-        <p style={styles.nestNote}>Appleは段階の値を持たず、<strong>内側の角丸 = 外側の角丸 − 余白</strong>で決める。ツールバーの中の標準のボタンや入力欄は、自動でバーの角と同心になる。図の値(余白12)は説明のための作例だ。</p>
+        <table style={styles.nestTable}><tbody>
+          {[["24pt", "外側", "ウィジェットの角丸(Appleは値を公開していないため作例)"], ["16pt", "余白", "ウィジェットの標準のマージン(公式)"], ["8pt", "内側", "24 − 16。余白を狭い11pt(公式)にすると 24 − 11 = 13pt"]].map((r) => (<tr key={r[1]}><td style={styles.nestVal}>{r[0]}</td><td style={styles.nestName}>{r[1]}</td><td style={styles.nestParts}>{r[2]}</td></tr>))}
+        </tbody></table>
+        <p style={styles.nestNote}>Appleは段階の値を持たず、<strong>内側の角丸 = 外側の角丸 − 余白</strong>で決める。数値のうち、<strong>画面375×812pt・中サイズのウィジェット329×155pt・余白16pt(狭くするなら11pt)はAppleの公式の値</strong>、外側の角丸24ptは計算を示すための作例だ(Appleは角丸の値を公開していない)。ツールバーの中の標準のボタンや入力欄は、自動でバーの角と同心になる。</p>
       </div>
     </div>
   );
@@ -36401,35 +36478,25 @@ const SHAPE_GROUPS = [
     note: "中身で大きさが変わる「面」。面が大きいほど角丸も大きくする",
     rows: [
       {
-        shape: "square", name: "角なし", value: "0",
-        use: "画面の端に貼り付くコンポーネント",
-        g: [{ k: "None 0dp", v: "アプリバー、ナビゲーションレール、タブ、ドッキングしたツールバー、全画面の検索ビュー" }],
-        a: [
-          { k: "四角", v: "Apple Pay・Sign in with Appleのボタンは、ほかのボタンに合わせて四角にもできる" },
-          { k: "四角いボタン", v: "macOSの、表の行の追加・削除など特定のビューに付くボタン(Square buttons)。文字ではなく記号やアイコンを入れ、ビューの中か真下に置く" },
-          { k: "端末の角", v: "画面の角が丸い端末では、角やカメラの部分にかからないよう、システムのセーフエリアに合わせて配置する(ゲーム)" },
-        ],
-      },
-      {
-        shape: "small", name: "小さい固定値", value: "2〜8",
-        use: "小さく情報量の多いコンポーネント・選択や入力のコンポーネント",
+        shape: "large", name: "大きい固定値", value: "28〜48",
+        use: "画面の上に出る大きな面",
         g: [
-          { k: "Extra small 4dp", v: "メニュー、枠線の入力欄(塗りつぶしの入力欄は上の角だけ)、プレーンツールチップ、スナックバー" },
-          { k: "Small 8dp", v: "チップ(アシスト・フィルター・入力・候補)、押している間の小さいボタン" },
-          { k: "段階外の固定値", v: "チェックボックス 2dp、タブの選択中の下線 3dp" },
+          { k: "XXL 48dp / XL increased 32dp", v: "段階として定義されているが、標準コンポーネントの既定値では使われていない(独自のコンポーネント・ブランド表現向け)" },
+          { k: "Extra large 28dp", v: "ダイアログ、日付/時刻ピッカー、大きいFAB、ドッキングした検索ビュー、ボトムシート(上の角だけ)、四角型の大きいボタン" },
         ],
         a: [
-          { k: "4pt", v: "Apple Watchの大きな画像のコンプリケーション(システムが自動で付ける)" },
-          { k: "角丸を自分で付ける", v: "Walletのパスに載せるサムネイル画像(映画のポスターなど)は、正方形の画像に自分で角丸を付けて書き出す" },
+          { k: "44pt", v: "Dynamic Island(TrueDepthカメラの形に一致)" },
+          { k: "角丸のカード", v: "macOSのシート" },
+          { k: "角丸の背景", v: "iPadOSのポインタのハイライト効果。ポインタが半透明の角丸長方形に変わり、バーボタン・タブバー・セグメントコントロールなどの背景になる" },
         ],
       },
       {
         shape: "medium", name: "中くらいの固定値", value: "12〜20",
         use: "内容をまとめる面・浮かぶ操作",
         g: [
-          { k: "Medium 12dp", v: "カード、リッチツールチップ、小さいFAB、四角型の小さいボタン" },
-          { k: "Large 16dp", v: "FAB、小さい拡張FAB、リスト、ナビゲーションドロワー(外側の角だけ)、下から出るドロワー(上の角だけ)、四角型の中サイズのボタン" },
           { k: "Large increased 20dp", v: "中サイズのFAB・拡張FAB" },
+          { k: "Large 16dp", v: "FAB、小さい拡張FAB、リスト、ナビゲーションドロワー(外側の角だけ)、下から出るドロワー(上の角だけ)、四角型の中サイズのボタン" },
+          { k: "Medium 12dp", v: "カード、リッチツールチップ、小さいFAB、四角型の小さいボタン" },
         ],
         a: [
           { k: "ボタンと同じ角丸", v: "macOSの高さ可変のプッシュボタン(2行の文字や高いアイコン用)は、通常のプッシュボタンと同じ角丸と内側の余白にそろえる" },
@@ -36437,16 +36504,25 @@ const SHAPE_GROUPS = [
         ],
       },
       {
-        shape: "large", name: "大きい固定値", value: "28〜48",
-        use: "画面の上に出る大きな面",
+        shape: "small", name: "小さい固定値", value: "2〜8",
+        use: "小さく情報量の多いコンポーネント・選択や入力のコンポーネント",
         g: [
-          { k: "Extra large 28dp", v: "ダイアログ、日付/時刻ピッカー、大きいFAB、ドッキングした検索ビュー、ボトムシート(上の角だけ)、四角型の大きいボタン" },
-          { k: "XL increased 32dp / XXL 48dp", v: "段階として定義されているが、標準コンポーネントの既定値では使われていない(独自のコンポーネント・ブランド表現向け)" },
+          { k: "Small 8dp", v: "チップ(アシスト・フィルター・入力・候補)、押している間の小さいボタン" },
+          { k: "Extra small 4dp", v: "メニュー、枠線の入力欄(塗りつぶしの入力欄は上の角だけ)、プレーンツールチップ、スナックバー" },
+          { k: "段階外の固定値", v: "タブの選択中の下線 3dp、チェックボックス 2dp" },
         ],
         a: [
-          { k: "44pt", v: "Dynamic Island(TrueDepthカメラの形に一致)" },
-          { k: "角丸のカード", v: "macOSのシート" },
-          { k: "角丸の背景", v: "iPadOSのポインタのハイライト効果。ポインタが半透明の角丸長方形に変わり、バーボタン・タブバー・セグメントコントロールなどの背景になる" },
+          { k: "角丸を自分で付ける", v: "Walletのパスに載せるサムネイル画像(映画のポスターなど)は、正方形の画像に自分で角丸を付けて書き出す" },
+        ],
+      },
+      {
+        shape: "square", name: "角なし", value: "0",
+        use: "画面の端に貼り付くコンポーネント",
+        g: [{ k: "None 0dp", v: "アプリバー、ナビゲーションレール、タブ、ドッキングしたツールバー、全画面の検索ビュー" }],
+        a: [
+          { k: "四角", v: "Apple Pay・Sign in with Appleのボタンは、ほかのボタンに合わせて四角にもできる" },
+          { k: "四角いボタン", v: "macOSの、表の行の追加・削除など特定のビューに付くボタン(Square buttons)。文字ではなく記号やアイコンを入れ、ビューの中か真下に置く" },
+          { k: "端末の角", v: "画面の角が丸い端末では、角やカメラの部分にかからないよう、システムのセーフエリアに合わせて配置する(ゲーム)" },
         ],
       },
     ],
@@ -36478,7 +36554,6 @@ const SHAPE_GROUPS = [
         use: "高さが一定のボタン・スイッチ・つまみ・バッジ・選択表示",
         g: [{ k: "Full 50%", v: "丸型のボタン(ボタンの既定)、検索バー、バッジ、スイッチ(つまみと溝)、スライダーのつまみ、進捗バーの溝、ナビゲーションの選択表示、ドラッグハンドル、フローティングツールバー、セグメントボタン、スプリットボタン" }],
         a: [
-          { k: "カプセル", v: "watchOSで内容の中に置くボタン" },
           { k: "調整できる例", v: "Apple Pay・Sign in with Appleのボタンは、四角からカプセルまで角丸を調整できる" },
           { k: "円か楕円", v: "ライブアクティビティが2つあるとき、Dynamic Islandから離れて表示される最小表示は、中身の大きさで円か楕円になる" },
         ],
@@ -36490,7 +36565,7 @@ const SHAPE_GROUPS = [
         a: [
           { k: "Activityリング", v: "リングを囲む場合は、円形のマスクではなく角丸で円にする" },
           { k: "円のコンポーネント", v: "macOSのヘルプボタン(?マーク)、ラジオボタン、円形スライダーのつまみ" },
-          { k: "システムが円にマスク", v: "watchOSのアプリアイコン、Apple Watchの円形のコンプリケーション、ロック画面の円形ウィジェット、Game Centerの実績の画像" },
+          { k: "システムが円にマスク", v: "ロック画面の円形ウィジェット、Game Centerの実績の画像" },
         ],
       },
     ],
@@ -37730,7 +37805,7 @@ const TokensTargetSizePage = (function () {
 
 
 /**
- * Foundation「押せる範囲(ターゲットサイズ)」ページ(2026-11-28 ⑩本人最終レビューNo.016で新設)。
+ * 「ターゲットサイズ」ページ(2026-11-28 ⑩本人最終レビューNo.016で新設。2026-11-29に「押せる範囲(ターゲットサイズ)」から改名し、サイドバーではActionsのボタンの次へ移した。URLは変えていない)。
  * もとは「ボタン」ページのタブ「押せる範囲の大きさ」だった内容を、ボタン以外(チェックボックス・チップ・スライダー・リンクなど)
  * にも共通する基準としてこのページへ移した。数値・文章はボタンのページのものをそのまま移している。
  * WCAG 2.5.8の例外(5つ)の詳しい説明は、このページにそろえる。
@@ -38003,11 +38078,11 @@ function TokensTargetSizePage() {
         <SidebarNav currentPath="/tokens/target-size" />
         <div className="dsp-inner">
           <div style={styles.metaRow}>
-            <span>トークン / 押せる範囲(ターゲットサイズ)</span>
+            <span>コンポーネント / ターゲットサイズ</span>
             <span>SPEC No. 047.5</span>
           </div>
 
-          <h1 style={styles.title}>押せる範囲(ターゲットサイズ)</h1>
+          <h1 style={styles.title}>ターゲットサイズ</h1>
           <SummaryCard keyPoints={KP}
             lead={LEAD}
             rows={ABOUT}
@@ -39755,11 +39830,11 @@ const PAGES = [
   { id: "tokens-writing", label: "文章・UXライティング", spec: "060", Component: TokensWritingPage, path: "/tokens/writing", fixed: true },
   { id: "tokens-icon", label: "アイコン", spec: "044", Component: TokensIconPage, path: "/tokens/icon", fixed: true },
   { id: "tokens-layout-spacing", label: "レイアウト・スペーシング", spec: "045", Component: TokensLayoutSpacingPage, path: "/tokens/layout-spacing", fixed: true },
-  { id: "tokens-target-size", label: "押せる範囲(ターゲットサイズ)", spec: "047.5", Component: TokensTargetSizePage, path: "/tokens/target-size", fixed: true },
   { id: "tokens-adaptive", label: "レスポンシブデザイン", spec: "052", Component: TokensAdaptivePage, path: "/tokens/adaptive", fixed: true },
   { id: "tokens-shape", label: "シェイプ・コーナーラジウス", spec: "046", Component: TokensShapePage, path: "/tokens/shape", fixed: true },
   { id: "tokens-elevation", label: "エレベーション・階層表現", spec: "047", Component: TokensElevationPage, path: "/tokens/elevation", fixed: true },
   { id: "components-actions-button", label: "ボタン", spec: "001", Component: ActionsButtonPage, path: "/components/actions/button", fixed: true },
+  { id: "tokens-target-size", label: "ターゲットサイズ", spec: "047.5", Component: TokensTargetSizePage, path: "/tokens/target-size", fixed: true },
   { id: "tokens-interaction-states", label: "インタラクション状態", spec: "051", Component: TokensInteractionStatesPage, path: "/tokens/interaction-states", fixed: true },
   { id: "components-actions-fab", label: "フローティングアクションボタン", spec: "004", Component: ActionsFabPage, path: "/components/actions/fab", fixed: true },
   { id: "components-actions-link", label: "リンク", spec: "003", Component: ActionsLinkPage, path: "/components/actions/link", fixed: true },

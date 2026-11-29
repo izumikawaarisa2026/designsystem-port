@@ -337,10 +337,6 @@ const PAGE_INDEX = {
   "label": "レイアウト・スペーシング",
   "lead": "余白の刻み、画面の幅に応じたレイアウトの切り替え、要素のまとめ方の決まり"
  },
- "/tokens/target-size": {
-  "label": "押せる範囲(ターゲットサイズ)",
-  "lead": "指やポインターで押せる範囲(ターゲット)の大きさと、隣との間隔の基準"
- },
  "/tokens/adaptive": {
   "label": "レスポンシブデザイン",
   "lead": "同じ内容のまま、画面の広さや向き、ウィンドウの大きさに合わせてレイアウトを組み替える考え方"
@@ -356,6 +352,10 @@ const PAGE_INDEX = {
  "/components/actions/button": {
   "label": "ボタン",
   "lead": "押すとその場で処理(保存・送信・削除など)を実行するコンポーネント"
+ },
+ "/tokens/target-size": {
+  "label": "ターゲットサイズ",
+  "lead": "指やポインターで押せる範囲(ターゲット)の大きさと、隣との間隔の基準"
  },
  "/tokens/interaction-states": {
   "label": "インタラクション状態",

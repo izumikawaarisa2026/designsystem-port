@@ -36,7 +36,6 @@ export const NAV_SECTIONS = [
       { label: "文章・UXライティング", path: "/tokens/writing", built: true },
       { label: "アイコン", path: "/tokens/icon", built: true },
       { label: "レイアウト・スペーシング", path: "/tokens/layout-spacing", built: true },
-      { label: "押せる範囲(ターゲットサイズ)", path: "/tokens/target-size", built: true },
       { label: "レスポンシブデザイン", path: "/tokens/adaptive", built: true },
       { label: "シェイプ・コーナーラジウス", path: "/tokens/shape", built: true },
       { label: "エレベーション・階層表現", path: "/tokens/elevation", built: true },
@@ -46,6 +45,7 @@ export const NAV_SECTIONS = [
     title: "Actions",
     items: [
       { label: "ボタン", path: "/components/actions/button", built: true },
+      { label: "ターゲットサイズ", path: "/tokens/target-size", built: true },
       { label: "インタラクション状態", path: "/tokens/interaction-states", built: true },
       { label: "フローティングアクションボタン", path: "/components/actions/fab", built: true },
       { label: "リンク", path: "/components/actions/link", built: true },
