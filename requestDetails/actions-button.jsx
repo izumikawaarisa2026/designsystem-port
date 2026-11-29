@@ -4,7 +4,7 @@ import { TagLink, SummaryCard, PageLink, SplitSection, Hl, RefList, RelatedPages
 
 /**
  * コンポーネントレイヤー「Actions / ボタン」ページ。
- * 2026-11-28 ⑩本人最終レビューNo.016: 「押せる範囲の大きさ」は新しいページ「押せる範囲(ターゲットサイズ)」(/tokens/target-size)へ、「状態」は「インタラクション状態」へ移し、このページは種類・優先度・特別な役割のボタンを扱う。
+ * 2026-11-28 ⑩本人最終レビューNo.016: 「押せる範囲の大きさ」は新しいページ「ターゲットサイズ」(/tokens/target-size)へ、「状態」は「インタラクション状態」へ移し、このページは種類・優先度・特別な役割のボタンを扱う。
  * (以下は当時の記録)当初は「押せる範囲」の内容のみだったが、ボタンに関する記載は
  * アクセシビリティ以外にも複数あるため、コンテンツエリア内にセグメンテッドコントロールを設け、
  * 「アクセシビリティ / 種類・優先度 / 状態」の3つを切り替えて比較できるようにしている。
@@ -292,11 +292,10 @@ const SPLITS = [
 
 /* まず押さえる要点(2026-11 ⑦本人レビュー。レビュー表M列の案。根拠が「AI解釈」のものはこのサイトの解釈) */
 const KP = [
-  { n: 1, t: "押せる範囲は44pt・48dpを基準に", d: "詳しくは「押せる範囲(ターゲットサイズ)」", who: "Apple・Google" },
-  { n: 2, t: "取りやめるボタンは「キャンセル」と書き、既定のボタンにしない", d: "", who: "Apple" },
-  { n: 3, t: "まず操作の意味を決め、次に目立たせ方を選ぶ", d: "役割(Apple)と優先度(Google)は両立する", who: "AI解釈" },
-  { n: 4, t: "削除のような操作は目立たせすぎない", d: "選ばれやすくても目立つ見た目にしない", who: "Apple" },
-  { n: 5, t: "主な操作と副次的な操作を見分けられるように", d: "主な操作に専用の色を当てる", who: "NN group" },
+  { n: 1, t: "取りやめるボタンは「キャンセル」と書き、既定のボタンにしない", d: "", who: "Apple" },
+  { n: 2, t: "まず操作の意味を決め、次に目立たせ方を選ぶ", d: "役割(Apple)と優先度(Google)は両立する", who: "AI解釈" },
+  { n: 3, t: "削除のような操作は目立たせすぎない", d: "選ばれやすくても目立つ見た目にしない", who: "Apple" },
+  { n: 4, t: "主な操作と副次的な操作を見分けられるように", d: "主な操作に専用の色を当てる", who: "NN group" },
 ];
 
 /* 良い例・悪い例の図(2026-11 ⑦本人レビュー。レビュー表M列の案。図は概念図) */
@@ -534,7 +533,7 @@ export default function ActionsButtonPage() {
           <SpecialButtons />
 
           <h2 style={styles.diagramTitle}>四系列デザインシステム比較</h2>
-          <p style={{ fontSize: 12.5, lineHeight: 1.7, color: "#454C78", margin: "-4px 0 12px" }}>ここでは<strong>種類・優先度</strong>(見た目の分け方)を比べる。<strong>押せる範囲の大きさ</strong>(何pt・dp・pxか)は、ボタン以外にも共通するので<PageLink to="/tokens/target-size">押せる範囲(ターゲットサイズ)</PageLink>のページに、<strong>状態</strong>(押せる・押した・使えない・処理中など)は、ボタン以外にも共通するので<PageLink to="/tokens/interaction-states">インタラクション状態</PageLink>のページにまとめた。</p>
+          <p style={{ fontSize: 12.5, lineHeight: 1.7, color: "#454C78", margin: "-4px 0 12px" }}>ここでは<strong>種類・優先度</strong>(見た目の分け方)を比べる。<strong>押せる範囲の大きさ</strong>(何pt・dp・pxか)は、ボタン以外にも共通するので<PageLink to="/tokens/target-size">ターゲットサイズ</PageLink>のページに、<strong>状態</strong>(押せる・押した・使えない・処理中など)は、ボタン以外にも共通するので<PageLink to="/tokens/interaction-states">インタラクション状態</PageLink>のページにまとめた。</p>
 
           <ButtonTabContent tabId="styles" />
 
@@ -549,7 +548,7 @@ export default function ActionsButtonPage() {
             <span>最終確認: 2026-11</span>
             <span>更新方針: 一次情報の変更を定期確認 → AIが下書き → 人が承認</span>
             <span style={{ marginTop: 4 }}>
-              状態の見た目(重ね色の不透明度など)の詳しい比較は「インタラクション状態」ページ、押せる範囲の大きさと間隔は「押せる範囲(ターゲットサイズ)」ページを参照。
+              状態の見た目(重ね色の不透明度など)の詳しい比較は「インタラクション状態」ページ、押せる範囲の大きさと間隔は「ターゲットサイズ」ページを参照。
             </span>
           </div>
         </div>

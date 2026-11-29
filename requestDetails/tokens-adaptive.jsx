@@ -12,7 +12,7 @@ import { SummaryCard, Hl, NoData, PageLink, TagLink, RefList, PageToc, hasRow, m
  * ナビゲーションの形(タブバー → サイドバー)だけを変える」という原則を示す。W3Cは広さそのものではなく、
  * 狭くしても(320px)・向きを変えても情報と機能が失われないことを求め、NN groupはWebの
  * ブレークポイントの目安(500/1200/1400px)と、切り替えで起きる典型的な変化を示す。
- * 余白の値やウィンドウサイズクラスの境界値そのものは「レイアウト・スペーシング」ページで扱う。
+ * 余白の値は「レイアウト・スペーシング」ページで扱う。切り替える幅の境界の比較図は、2026-11-29にレイアウト・スペーシングからこのページへ移した。
  *
  * Apple(HIG Layout・Tab bars・Split views)はHIGのページデータ(JSON)を直接取得して確認(2026-10)。
  * Google(Canonical layouts・Build adaptive navigation)はAndroid Developersの本文を直接確認(2026-10)。
@@ -52,7 +52,7 @@ const SOURCES = [
     doc: "Material Design 3 ― Adaptive design / Canonical layouts(Android Developers)",
     color: "#2F7D6E",
     position: <>ウィンドウサイズクラスごとに、<Hl>ナビゲーションとペインの数を切り替える</Hl>。よく使う形は3つのカノニカルレイアウト(下の節)</>,
-    size: "幅か高さがCompactならタブバー、それ以外はナビゲーションレール(Jetpack Composeの既定)。リスト・詳細は、Expanded幅で2ペイン、Medium・Compact幅で1ペイン。境界の幅(600・840dpなど)は「レイアウト・スペーシング」ページ。",
+    size: "幅か高さがCompactならタブバー、それ以外はナビゲーションレール(Jetpack Composeの既定)。リスト・詳細は、Expanded幅で2ペイン、Medium・Compact幅で1ペイン。境界の幅(600・840・1200・1600dp)は上の比較図。",
     colorInfo: "広さが変わっても状態を保つ。狭くなったら詳細を残してリストを隠し、広くなったらリストも並べて、表示中の項目を選択中にする。",
     stance: "カノニカルレイアウトは、スマートフォンから折りたたみ端末・ChromeOSまで実績のある汎用の形。広い画面でレールにするのは、両手で持ったとき左右の端に手が届きやすいため。",
     exceptions:
@@ -456,6 +456,54 @@ function BigChanges() {
   );
 }
 
+/* 四系列比較図: レイアウトを切り替える幅の境界(2026-11-29 チャットでの指示で、レイアウト・スペーシングのページから移した) */
+function BreakpointChart() {
+  const x0 = 96, x1 = 530, max = 1800;
+  const X = (v) => x0 + (Math.min(v, max) / max) * (x1 - x0);
+  const bands = [
+    { from: 0, to: 600, label: "Compact" },
+    { from: 600, to: 840, label: "Medium" },
+    { from: 840, to: 1200, label: "Expanded" },
+    { from: 1200, to: 1600, label: "Large" },
+    { from: 1600, to: 1800, label: "XL" },
+  ];
+  const shades = ["#2F7D6E", "#4F9486", "#72AB9F", "#97C2B8", "#BCD9D2"];
+  const ticks = [0, 320, 500, 600, 840, 1200, 1400, 1600];
+  const font = "'Jost', 'Noto Sans JP', sans-serif";
+  return (
+    <svg viewBox="0 0 540 178" width="100%" style={{ maxWidth: 640, display: "block", margin: "0 auto" }} role="img" aria-label="レイアウトを切り替える幅の境界の比較図">
+      {ticks.map((t) => (
+        <g key={t}>
+          <line x1={X(t)} x2={X(t)} y1="8" y2="150" stroke="#E1E3F0" strokeWidth="1" />
+          <text x={X(t)} y={[500, 1400].includes(t) ? 172 : 162} fontSize="8.5" fill="#666D93" textAnchor="middle" fontFamily="'IBM Plex Mono', monospace">{t}</text>
+        </g>
+      ))}
+      <text x="0" y="24" fontSize="11.5" fill="#171B36" fontWeight="600" fontFamily={font}>Apple</text>
+      <rect x={X(0)} y="14" width={X(1800) - X(0)} height="14" rx="3" fill="#C2542A" opacity="0.15" />
+      <text x={X(0) + 6} y="24.5" fontSize="9.5" fill="#454C78" fontFamily={font}>compact / regular をシステムが判定(HIGに境界値の記載なし)</text>
+      <text x="0" y="58" fontSize="11.5" fill="#171B36" fontWeight="600" fontFamily={font}>Google</text>
+      {bands.map((b, i) => (
+        <g key={b.label}>
+          <rect x={X(b.from)} y="48" width={X(b.to) - X(b.from) - 1} height="14" fill={shades[i]} />
+          <text x={(X(b.from) + X(b.to)) / 2} y="58.5" fontSize="8.5" fill={i < 2 ? "#FFFFFF" : "#171B36"} textAnchor="middle" fontFamily={font}>{b.label}</text>
+        </g>
+      ))}
+      <text x="0" y="92" fontSize="11.5" fill="#171B36" fontWeight="600" fontFamily={font}>W3C</text>
+      <line x1={X(320)} x2={X(320)} y1="78" y2="100" stroke="#A3821F" strokeWidth="2" />
+      <circle cx={X(320)} cy="89" r="4" fill="#A3821F" />
+      <text x={X(320) + 8} y="92.5" fontSize="9.5" fill="#454C78" fontFamily={font}>320px でも2方向スクロールなし(1.4.10)</text>
+      <text x="0" y="126" fontSize="11.5" fill="#171B36" fontWeight="600" fontFamily={font}>NN group</text>
+      {[[0, 500, "XS"], [500, 1200, "S"], [1200, 1400, "M"], [1400, 1800, "L"]].map(([f, t, l], i) => (
+        <g key={l}>
+          <rect x={X(f)} y="116" width={X(t) - X(f) - 1} height="14" fill="#7A4F7E" fillOpacity={0.85 - i * 0.18} />
+          <text x={(X(f) + X(t)) / 2} y="126.5" fontSize="8.5" fill={i < 2 ? "#FFFFFF" : "#171B36"} textAnchor="middle" fontFamily={font}>{l}</text>
+        </g>
+      ))}
+      <text x={X(0)} y="143" fontSize="8.5" fill="#666D93" fontFamily={font}>Webのよく使う目安(500・1200・1400px。標準はなく、実際は2〜3個で足りることが多い)</text>
+    </svg>
+  );
+}
+
 function InfoBox({ label, accent, children }) {
   return (
     <div style={{ ...styles.infoBox, ...(accent ? { borderLeftColor: accent } : {}) }}>
@@ -530,7 +578,7 @@ export default function TokensAdaptivePage() {
           <SummaryCard keyPoints={KP}
             imageLabel="同じ内容を、画面の広さに合わせて組み替える(概念図)"
             image={<><ReflowSwatch /></>}
-            imageNote={<>狭い画面では下のナビゲーションと1列、広くなるにつれて横のナビゲーションと複数の区画(ペイン)に組み替える。内容と機能は同じまま、見せ方だけを変えるのが基本だ。ブレークポイントの値や余白は「レイアウト・スペーシング」ページを参照。</>}
+            imageNote={<>狭い画面では下のナビゲーションと1列、広くなるにつれて横のナビゲーションと複数の区画(ペイン)に組み替える。内容と機能は同じまま、見せ方だけを変えるのが基本だ。切り替える幅の境界は下の比較図、余白は「レイアウト・スペーシング」ページを参照。</>}
             lead={LEAD}
             rows={ABOUT}
           />
@@ -540,6 +588,12 @@ export default function TokensAdaptivePage() {
           <RespVsAdapt />
 
 
+
+          <div style={{ marginBottom: 22 }}>
+            <h2 style={styles.diagramTitle}>四系列比較図 ― レイアウトを切り替える幅の境界(dp / px)</h2>
+            <BreakpointChart />
+            <p style={styles.chartNote}>Googleの帯はウィンドウサイズクラス(幅)の区分、NN groupの帯はWebのブレークポイントのよく使う目安だ。W3Cの320pxはレイアウトの境界ではなく、この幅でも内容を読めることを求める値だ。単位(dp・pt・px)は厳密には異なるが、いずれも画面の密度に依存しない論理的な単位だ。</p>
+          </div>
 
           <div style={{ marginBottom: 22 }}>
             <h2 style={styles.diagramTitle}>四系列比較図 ― 画面の広さが変わると、何が変わるか</h2>

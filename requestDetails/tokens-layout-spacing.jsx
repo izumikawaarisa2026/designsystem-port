@@ -57,7 +57,7 @@ const SOURCES = [
     color: "#2F7D6E",
     position: "使える幅を5段階のウィンドウサイズクラスに分け、区分ごとにレイアウト(1ペイン/2ペインなど)を切り替える",
     size: <><Hl>画面端16dp(Compact)・24dp(それ以外)、ペインの間24dp</Hl>。幅の決まったペインはExpanded 360dp・Large以上412dp(上の図)。</>,
-    colorInfo: <>幅の境界は<Hl>600・840・1200・1600dp</Hl>(上の比較図)。高さがCompact(480dp未満)なら、幅がMediumでも2ペインは避ける。</>,
+    colorInfo: <>幅の境界は<Hl>600・840・1200・1600dp</Hl>(比較図は「レスポンシブデザイン」のページ)。高さがCompact(480dp未満)なら、幅がMediumでも2ペインは避ける。</>,
     structure: "線・区切り線・影で囲む明示的なまとめ方と、近さと空きで示す暗黙のまとめ方がある。",
     stance:
       <>サイズクラスはアプリが実際に使えるウィンドウの大きさで決まり、分割画面や折りたたみで変わる。<Hl>「タブレットかどうか」の判定には使わない</Hl>。Large・Extra-largeは、デスクトップや外部ディスプレイのために後から加えた区分。</>,
@@ -97,7 +97,7 @@ const SOURCES = [
     stance:
       <><Hl>余白の大きさや列数は指定しない</Hl>。結果としての使いやすさ(狭い幅で組み替わる・近づけすぎない・構造でも伝える)を求める。</>,
     exceptions:
-      "1.4.10は、地図・図・動画・ゲーム・データ表など2次元の配置が欠かせない部分を除外。2.5.8の例外は5つ(詳しくは「押せる範囲(ターゲットサイズ)」ページ)。",
+      "1.4.10は、地図・図・動画・ゲーム・データ表など2次元の配置が欠かせない部分を除外。2.5.8の例外は5つ(詳しくは「ターゲットサイズ」ページ)。",
     accessibility: "知覚可能(1.4.10・1.3.1)・操作可能(2.5.8)。",
     useCases: [
       "幅320pxで横スクロールが出ないか確かめる",
@@ -155,47 +155,6 @@ function ProximitySwatch() {
   );
 }
 
-/* 四系列比較図: レイアウトを切り替える幅の境界 */
-function BreakpointChart() {
-  const x0 = 96, x1 = 530, max = 1800;
-  const X = (v) => x0 + (Math.min(v, max) / max) * (x1 - x0);
-  const bands = [
-    { from: 0, to: 600, label: "Compact" },
-    { from: 600, to: 840, label: "Medium" },
-    { from: 840, to: 1200, label: "Expanded" },
-    { from: 1200, to: 1600, label: "Large" },
-    { from: 1600, to: 1800, label: "XL" },
-  ];
-  const shades = ["#2F7D6E", "#4F9486", "#72AB9F", "#97C2B8", "#BCD9D2"];
-  const ticks = [0, 320, 600, 840, 1200, 1600];
-  const font = "'Jost', 'Noto Sans JP', sans-serif";
-  return (
-    <svg viewBox="0 0 540 172" width="100%" style={{ maxWidth: 640, display: "block", margin: "0 auto" }} role="img" aria-label="レイアウトを切り替える幅の境界の比較図">
-      {ticks.map((t) => (
-        <g key={t}>
-          <line x1={X(t)} x2={X(t)} y1="8" y2="150" stroke="#E1E3F0" strokeWidth="1" />
-          <text x={X(t)} y="164" fontSize="9.5" fill="#666D93" textAnchor="middle" fontFamily="'IBM Plex Mono', monospace">{t}</text>
-        </g>
-      ))}
-      <text x="0" y="24" fontSize="11.5" fill="#171B36" fontWeight="600" fontFamily={font}>Apple</text>
-      <rect x={X(0)} y="14" width={X(1800) - X(0)} height="14" rx="3" fill="#C2542A" opacity="0.15" />
-      <text x={X(0) + 6} y="24.5" fontSize="9.5" fill="#454C78" fontFamily={font}>compact / regular をシステムが判定(HIGに境界値の記載なし)</text>
-      <text x="0" y="58" fontSize="11.5" fill="#171B36" fontWeight="600" fontFamily={font}>Google</text>
-      {bands.map((b, i) => (
-        <g key={b.label}>
-          <rect x={X(b.from)} y="48" width={X(b.to) - X(b.from) - 1} height="14" fill={shades[i]} />
-          <text x={(X(b.from) + X(b.to)) / 2} y="58.5" fontSize="8.5" fill={i < 2 ? "#FFFFFF" : "#171B36"} textAnchor="middle" fontFamily={font}>{b.label}</text>
-        </g>
-      ))}
-      <text x="0" y="92" fontSize="11.5" fill="#171B36" fontWeight="600" fontFamily={font}>W3C</text>
-      <line x1={X(320)} x2={X(320)} y1="78" y2="100" stroke="#A3821F" strokeWidth="2" />
-      <circle cx={X(320)} cy="89" r="4" fill="#A3821F" />
-      <text x={X(320) + 8} y="92.5" fontSize="9.5" fill="#454C78" fontFamily={font}>320px でも2方向スクロールなし(1.4.10)</text>
-      <text x="0" y="126" fontSize="11.5" fill="#171B36" fontWeight="600" fontFamily={font}>NN group</text>
-      <text x={X(0) + 6} y="126" fontSize="9.5" fill="#666D93" fontFamily={font}>数値基準なし(幅が変わっても近接によるグループが崩れないこと)</text>
-    </svg>
-  );
-}
 
 /* No.010: 画面の幅ごとの余白(Google)と、Appleの分割ビュー・tvOSのセーフエリアの図 */
 function MarginDiagram() {
@@ -315,6 +274,68 @@ function LayoutVisuals() {
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+/* カラム(列)の決まり(2026-11-29 チャットでの指示。M3 Grids、M2 Responsive layout grid、NN group Breakpoints in Responsive Design、Apple HIG Split views、W3C 1.4.10を取得して確認) */
+const COL_ROWS = [
+  { k: "列の数", hig: "列の数の決まりはない。広い画面(iPadOS・macOS)では、スプリットビューで画面を2〜3列の区画に分ける", material: "広い画面ほど列を増やし、狭い画面は列を少なくして集中させる(M3)。具体的な数は旧版のM2で、4列(0〜599dp)・8列(600〜904dp)・12列(905dp以上)", wcag: "列の数の決まりはない。幅320px相当まで狭めても、横スクロールなしで読めるように組み替える(1.4.10。複数の列なら1列に並べ直すのが代表的な方法)", nn: "よく使う目安は、4列(500pxまで)・8列(500〜1200px)・12列(1200px以上)" },
+  { k: "列に載せるもの", hig: "左の列で選んだ項目の中身を、右の列に出す(メールのフォルダ→一覧→本文など)", material: "ナビゲーションのバーやレールを画面の端に置き、残りにペイン(主と補助)を載せる", wcag: null, nn: "画面が狭くなったら、列を畳む(右の列を本文に入れる・別の場所へ移す)" },
+];
+const COL_REFS = [
+  { label: "Google: Grids(M3)", url: "https://m3.material.io/foundations/layout/grids-spacing/grids" },
+  { label: "Google: Responsive layout grid(M2。列数・ガター)", url: "https://m2.material.io/design/layout/responsive-layout-grid.html" },
+  { label: "Apple: Split views", url: "https://developer.apple.com/design/human-interface-guidelines/split-views" },
+  { kind: "sc", level: "AA", label: "1.4.10 リフロー", url: "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html" },
+  { label: "NN group: Breakpoints in Responsive Design", url: "https://www.nngroup.com/articles/breakpoints-in-responsive-design/#toc-four-common-breakpoints-3" },
+];
+
+function ColumnFig() {
+  const F = "Jost, Noto Sans JP";
+  const frame = (x, w, h, n, label, sub) => {
+    const m = w < 80 ? 6 : 10, g = w < 80 ? 3 : 4;
+    const cw = (w - m * 2 - g * (n - 1)) / n;
+    return (
+      <g>
+        <rect x={x} y={14} width={w} height={h} rx="6" fill="#FFFFFF" stroke="#9EA4C4" />
+        {Array.from({ length: n }).map((_, i) => (<rect key={i} x={x + m + i * (cw + g)} y={22} width={cw} height={h - 16} fill="#3A4FCF" fillOpacity="0.13" />))}
+        <text x={x + w / 2} y={14 + h + 14} fontSize="9" fill="#171B36" fontWeight="700" textAnchor="middle" fontFamily={F}>{label}</text>
+        <text x={x + w / 2} y={14 + h + 25} fontSize="7.5" fill="#565D8A" textAnchor="middle" fontFamily={F}>{sub}</text>
+      </g>
+    );
+  };
+  return (
+    <svg viewBox="0 0 420 150" width="100%" style={{ maxWidth: 520, display: "block" }} role="img" aria-label="スマートフォンは4列、タブレットは8列、パソコンは12列のグリッドの図">
+      {frame(10, 64, 100, 4, "4列", "〜599dp(M2)/〜500px(NN)")}
+      {frame(110, 120, 100, 8, "8列", "600〜904dp/500〜1200px")}
+      {frame(260, 150, 100, 12, "12列", "905dp〜/1200px〜")}
+      <text x="10" y="9" fontSize="8" fill="#565D8A" fontFamily={F}>薄い帯=列。列の間がガター、両端の余白がマージン(概念図)</text>
+    </svg>
+  );
+}
+
+function ColumnSection() {
+  const th = { textAlign: "left", fontSize: 11, fontWeight: 700, color: "#565D8A", background: "#F8F9FD", padding: "8px 10px", borderBottom: "1px solid #E1E3F0" };
+  const key = { fontWeight: 700, color: "#454C78", background: "#F8F9FD", padding: "8px 10px", borderBottom: "1px solid #EEF0F7", verticalAlign: "top" };
+  const td = { padding: "8px 10px", borderBottom: "1px solid #EEF0F7", lineHeight: 1.6, verticalAlign: "top" };
+  const cols = [["hig", "Apple"], ["material", "Google"], ["wcag", "W3C"], ["nn", "NN group"]];
+  return (
+    <section style={{ marginBottom: 32 }}>
+      <h2 style={styles.diagramTitle}>カラム(列)の決まり</h2>
+      <p style={styles.lvNote}>画面を縦の列(カラム)に分け、内容をそろえて置くための決まり。<strong>列の数を数字で示しているのはGoogle(旧版M2)とNN groupで、どちらも4・8・12列</strong>。Appleは列の数を決めず、広い画面ではスプリットビューで区画に分ける。W3Cは、狭くしたときに1列などへ組み替えて読めることを求める。図は概念図。</p>
+      <div style={{ background: "#F8F9FD", border: "1px dashed #D5D9EC", borderRadius: 6, padding: 10, margin: "10px 0" }}><ColumnFig /></div>
+      <div style={{ overflowX: "auto", marginBottom: 6 }}>
+        <table style={{ width: "100%", minWidth: 680, borderCollapse: "collapse", tableLayout: "fixed", fontSize: 12, color: "#2E3457" }}>
+          <colgroup><col style={{ width: 110 }} /><col /><col /><col /><col /></colgroup>
+          <thead><tr><th style={th}></th>{cols.map(([c, n]) => (<th key={c} style={th}>{n}</th>))}</tr></thead>
+          <tbody>
+            {COL_ROWS.map((r) => (<tr key={r.k}><td style={key}>{r.k}</td>{cols.map(([c]) => (<td key={c} style={td}>{r[c] || <NoData>記載なし</NoData>}</td>))}</tr>))}
+          </tbody>
+        </table>
+      </div>
+      <p style={{ fontSize: 11.5, lineHeight: 1.65, color: "#454C78", margin: "6px 0 8px" }}><strong>列の幅と列の間(ガター)はGoogle(M2)だけが定める</strong>: 列の幅は割合(%)で決めて画面に合わせて伸び縮みさせ、列の間は幅の区分ごとの固定値にする。広い画面では列の間を広げてよいが、列と同じ幅まで広げない。</p>
+      <div style={{ fontSize: 11, color: "#565D8A" }}><RefList refs={COL_REFS} /></div>
     </section>
   );
 }
@@ -441,7 +462,7 @@ const ABOUT = [
 const KP = [
   { n: 1, t: "余白でまとまりを作る", d: "関係のある要素は近づけ、別のグループは間を広げる", who: "NN group" },
   { n: 2, t: "狭めても読めるようにする", d: "幅320pxまで狭めても内容を読める(データの表・地図などは例外)", who: "W3C 1.4.10" },
-  { n: 3, t: "切り替える幅の目安", d: "600・840・1200・1600dp(端末ではなく使える広さで切り替える。詳しくは「レスポンシブデザイン」)", who: "Google。Appleは境界値を示さない" },
+  { n: 3, t: "切り替える幅の目安", d: "600・840・1200・1600dp(端末ではなく使える広さで切り替える。各系列の境界の比較図は「レスポンシブデザイン」)", who: "Google。Appleは境界値を示さない" },
 ];
 
 export default function TokensLayoutSpacingPage() {
@@ -479,13 +500,10 @@ export default function TokensLayoutSpacingPage() {
 
 
 
-          <div style={{ marginBottom: 22 }}>
-            <h2 style={styles.diagramTitle}>四系列比較図 ― レイアウトを切り替える幅の境界(dp / px)</h2>
-            <BreakpointChart />
-            <p style={styles.chartNote}>Googleの帯はウィンドウサイズクラス(幅)の区分だ。W3Cの320pxはレイアウトの境界ではなく、この幅でも内容を読めることを求める値だ。単位(dp・pt・px)は厳密には異なるが、いずれも画面の密度に依存しない論理的な単位だ。</p>
-          </div>
 
           <LayoutVisuals />
+
+          <ColumnSection />
 
           <PaddingSection />
 

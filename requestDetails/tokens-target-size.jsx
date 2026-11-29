@@ -3,7 +3,7 @@ import SidebarNav from "./sidebar-nav";
 import { TagLink, SummaryCard, PageLink, SplitSection, Hl, RefList, RelatedPages, GoodBad, hasRow, markNeg } from "./page-parts";
 
 /**
- * Foundation「押せる範囲(ターゲットサイズ)」ページ(2026-11-28 ⑩本人最終レビューNo.016で新設)。
+ * 「ターゲットサイズ」ページ(2026-11-28 ⑩本人最終レビューNo.016で新設。2026-11-29に「押せる範囲(ターゲットサイズ)」から改名し、サイドバーではActionsのボタンの次へ移した。URLは変えていない)。
  * もとは「ボタン」ページのタブ「押せる範囲の大きさ」だった内容を、ボタン以外(チェックボックス・チップ・スライダー・リンクなど)
  * にも共通する基準としてこのページへ移した。数値・文章はボタンのページのものをそのまま移している。
  * WCAG 2.5.8の例外(5つ)の詳しい説明は、このページにそろえる。
@@ -280,11 +280,11 @@ export default function TokensTargetSizePage() {
         <SidebarNav currentPath="/tokens/target-size" />
         <div className="dsp-inner">
           <div style={styles.metaRow}>
-            <span>トークン / 押せる範囲(ターゲットサイズ)</span>
+            <span>コンポーネント / ターゲットサイズ</span>
             <span>SPEC No. 047.5</span>
           </div>
 
-          <h1 style={styles.title}>押せる範囲(ターゲットサイズ)</h1>
+          <h1 style={styles.title}>ターゲットサイズ</h1>
           <SummaryCard keyPoints={KP}
             lead={LEAD}
             rows={ABOUT}
