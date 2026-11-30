@@ -181,7 +181,6 @@ export default function SidebarNav({ currentPath = "" }) {
     <nav style={styles.nav} aria-label="サイト全体のナビゲーション">
       <a href="/" style={styles.homeLink}>
         <div style={styles.homeTitle}>DesignSystem Port</div>
-        <div style={styles.homeNote}>(仮称)</div>
         <div style={styles.homeSub}>
           {BUILT_PAGES} / {TOTAL_PAGES} ページ公開
         </div>

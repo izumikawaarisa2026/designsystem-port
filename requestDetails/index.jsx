@@ -11,12 +11,12 @@ import { PageLink } from "./page-parts";
 /*
  * 公開ページの更新履歴は、サイトリリース後の運用分から記載する。
  * リリース前の制作・改訂の記録は dev-changelog.md に移した。
- * 正式リリース(v1.0.0)までは、公開前(レビュー中)であることだけを表示する。
+ * 2026-11-30 正式リリース(v1.0.0)。ここから運用分の更新履歴を足していく。
  */
 const CHANGELOG = [
   {
-    date: "公開前(レビュー中)",
-    entries: ["正式リリース(v1.0.0)の前に、AIと本人によるレビューと修正を進めています。"],
+    date: "2026-11-30",
+    entries: ["v1.0.0 正式公開。Apple・Google・W3C・Nielsen Norman Groupの4系列を比べる65ページを公開しました。AIと本人による3回のレビューを経ています。"],
   },
 ];
 
@@ -39,7 +39,6 @@ export default function IndexPage() {
               <span>最終更新: 2026-11</span>
             </div>
             <h1 style={styles.title}>DesignSystem Port</h1>
-            <p style={styles.tagline}>(サイト名は仮称です)</p>
             <p style={styles.subtitle}>
               Apple(Human Interface Guidelines)/ Google(Material Design 3)/ W3C(WCAG)/ Nielsen Norman
               Groupという、UI/UXの主要なガイドラインを横断的に集約し、AIの独自解釈を加えて比較するサイトです。
