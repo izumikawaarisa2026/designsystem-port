@@ -1,10 +1,10 @@
-# DesignSystem Port(仮称)
+# DesignSystem Port
 
 Apple(Human Interface Guidelines)・Google(Material Design)・W3C(WCAG)・Nielsen Norman Groupの4つの指針を、UIの部品・基礎ルールごとに比較し、AIによる統合見解(AI解釈)を添えたサイトです。
 
 - 公開URL(GitHub Pages): https://izumikawaarisa2026.github.io/designsystem-port/ (通常版)
 - 静的版(AIのレビュー用。本文がHTMLに直接入っている): https://izumikawaarisa2026.github.io/designsystem-port/pages/
-- 状態: **レビュー中(正式リリース前・v0.x)**。正式リリースはv1.0.0です。レビュー期間中は検索エンジンに載せない設定(noindex)にしています。
+- 状態: **正式リリース(v1.0.0、2026-11-30)**。レビュー(①〜⑩)をすべて終え、検索エンジンに載せない設定(noindex)を外しました。以後は年1回程度の見直しで更新します。
 
 > 各公式サイトの文章は転載せず、要約・言い換えのみを掲載し、必ず公式ページへのリンクを添えています。数値などの最終判断は、リンク先の一次情報を確認してください。
 

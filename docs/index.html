@@ -1,7 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>DesignSystem Port</title>
-<!-- レビュー期間中(v1.0.0の正式リリースまで)は検索エンジンに載せない。正式リリース時にこの行を削除する -->
-<meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
   :root {
@@ -241,7 +239,6 @@ function SidebarNav({ currentPath = "" }) {
     <nav style={styles.nav} aria-label="サイト全体のナビゲーション">
       <a href="/" style={styles.homeLink}>
         <div style={styles.homeTitle}>DesignSystem Port</div>
-        <div style={styles.homeNote}>(仮称)</div>
         <div style={styles.homeSub}>
           {BUILT_PAGES} / {TOTAL_PAGES} ページ公開
         </div>
@@ -13366,12 +13363,12 @@ const IndexPage = (function () {
 /*
  * 公開ページの更新履歴は、サイトリリース後の運用分から記載する。
  * リリース前の制作・改訂の記録は dev-changelog.md に移した。
- * 正式リリース(v1.0.0)までは、公開前(レビュー中)であることだけを表示する。
+ * 2026-11-30 正式リリース(v1.0.0)。ここから運用分の更新履歴を足していく。
  */
 const CHANGELOG = [
   {
-    date: "公開前(レビュー中)",
-    entries: ["正式リリース(v1.0.0)の前に、AIと本人によるレビューと修正を進めています。"],
+    date: "2026-11-30",
+    entries: ["v1.0.0 正式公開。Apple・Google・W3C・Nielsen Norman Groupの4系列を比べる65ページを公開しました。AIと本人による3回のレビューを経ています。"],
   },
 ];
 
@@ -13394,7 +13391,6 @@ function IndexPage() {
               <span>最終更新: 2026-11</span>
             </div>
             <h1 style={styles.title}>DesignSystem Port</h1>
-            <p style={styles.tagline}>(サイト名は仮称です)</p>
             <p style={styles.subtitle}>
               Apple(Human Interface Guidelines)/ Google(Material Design 3)/ W3C(WCAG)/ Nielsen Norman
               Groupという、UI/UXの主要なガイドラインを横断的に集約し、AIの独自解釈を加えて比較するサイトです。
