@@ -94,26 +94,29 @@ export default function IndexPage() {
               <ol style={styles.orderList}>
                 <li><PageLink to="/principles/comparison">原則比較</PageLink> ― 4系列がそれぞれ何を大事にしているか(根本の考え方)。<PageLink to="/principles/accessibility">アクセシビリティ</PageLink>もここに入ります。</li>
                 <li><PageLink to="/tokens/overview">ファウンデーションの思想比較</PageLink> ― 色・文字・余白など、どのコンポーネントにも効く土台の分け方。そこから<PageLink to="/tokens/color">カラー</PageLink>などの各ページへ。</li>
-                <li>各コンポーネントのページ ― グループごとの入口から読むと、似たコンポーネントの違いが分かります(<PageLink to="/components/actions/button">ボタン</PageLink>/<PageLink to="/components/selection/overview">Selectionの選び方</PageLink>/<PageLink to="/components/containment/overview">オーバーレイの使い分け</PageLink>/<PageLink to="/components/communication/overview">情報伝達の使い分け</PageLink>)。</li>
+                <li>各コンポーネントのページ ― グループごとの入口から読むと、似たコンポーネントの違いが分かります(<PageLink to="/components/actions/button">ボタン</PageLink>/<PageLink to="/components/selection/overview">Selectionの選び方</PageLink>/<PageLink to="/components/navigation/overview">Navigationの選び方</PageLink>/<PageLink to="/components/containment/overview">オーバーレイの使い分け</PageLink>/<PageLink to="/components/communication/overview">情報伝達の使い分け</PageLink>)。</li>
                 <li><PageLink to="/cross-view">タグから見る</PageLink> ― エラー処理・通知など、作業の場面からページを探せます。</li>
               </ol>
               <h3 style={styles.h3}>コンポーネントを選びたいときの近道</h3>
-              <p style={styles.p}>どのコンポーネントを使うか迷ったときは、次の4つの使い分けのページから入ると、似たコンポーネントの違いをまとめて比べられます。</p>
+              <p style={styles.p}>どのコンポーネントを使うか迷ったときは、次の5つの使い分けのページから入ると、似たコンポーネントの違いをまとめて比べられます。</p>
               <ul style={styles.orderList}>
                 <li><PageLink to="/components/selection/overview">Selectionの選び方</PageLink> ― チェックボックス・ラジオボタン・トグルスイッチ・チップなど、値や項目を選ぶコンポーネント</li>
+                <li><PageLink to="/components/navigation/overview">Navigationの選び方</PageLink> ― タブバー・ドロワー・アプリバー・パンくずリストなど、画面や場所を移るためのコンポーネント</li>
                 <li><PageLink to="/components/navigation/tabs-vs-segmented">タブとセグメントの使い分け</PageLink> ― 見た目が似ている、表示を切り替える2つのコンポーネント</li>
                 <li><PageLink to="/components/containment/overview">オーバーレイの使い分け</PageLink> ― ダイアログ・シート・ドロワー・メニューなど、画面の上に重ねて出すコンポーネント</li>
-                <li><PageLink to="/components/communication/overview">情報伝達の使い分け</PageLink> ― バナー・スナックバー・トースト・ツールチップなど、利用者に知らせるコンポーネント</li>
+                <li><PageLink to="/components/communication/overview">情報伝達の使い分け</PageLink> ― ステータスメッセージ・スナックバー・ツールチップ・ローディングなど、利用者に知らせるコンポーネント</li>
               </ul>
               <h3 style={styles.h3}>各コンポーネントのページの構成</h3>
               <p style={styles.p}>各コンポーネントのページは、上から次の順に並んでいます。</p>
               <div style={styles.guideGrid}>
                 {[
                   ["サマリー", "タイトルの下の1文と、コンポーネントのイメージ図・目的と役割・よく使われる場面・似たコンポーネントの表。"],
+                  ["まず押さえる要点", "サマリーの下に、そのコンポーネントで最初に押さえたい要点を番号付きで並べる。根拠の系列(AI解釈の場合はそう書く)を添える。"],
                   ["意見が分かれる点", "4系列で答えが違う論点。サイズなど図にできるものは図で示す(系列の意見が分かれていないページにはない)。"],
+                  ["良い例・悪い例", "見た目で差が分かる内容を、良い例と悪い例の図で示す。4系列で答えが一致するものだけを扱い、根拠を添える(答えが分かれるものは「意見が分かれる点」へ)。"],
                   ["四系列デザインシステム比較", "見出しの下に「AI解釈 ― 総括」(4系列の違いを統合したAIの見解。太字が結論)。続けて、スマートフォンでは系列ごとのカード、PCでは項目を行・系列を列にした比較表。図(デザインイメージ)が先頭。"],
                   ["図の色", "図やカードの色(Apple=オレンジ・Google=ティール・W3C=ゴールド・NN group=紫)は、系列を見分けるための色で、各社の実際の配色ではない。図はすべて概念図。"],
-                  ["マーカー", "若草色の下線が付いた太字は、総括で取り上げている違い・共通点。"],
+                  ["マーカー", "若草色の下線が付いた太字は、総括で取り上げている違い・共通点。比較表の赤い文字は、「〜しない」「避ける」など強い否定の言い回し。"],
                   ["メモ", "用語の説明や、1系列だけの補足。"],
                   ["参照ページ(公式)", "その内容を確かめられる公式のページ。公式で別のページ・節に分かれている内容は、それぞれリンクする。"],
                   ["関連するページ", "ページの末尾に、関係するコンポーネントやトピックのページを、名前と1文の説明のカードで並べる。"],

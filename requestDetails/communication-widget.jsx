@@ -89,7 +89,7 @@ const SOURCES = [
     color: "#A3821F",
     position: <><Hl>ホーム画面のウィジェットの基準はない</Hl>。ARIAの「widget」は操作コンポーネント全般を指す別の言葉</>,
     size: <><NoData>専用の数値なし</NoData>。中の文字・操作には一般の基準(1.4.3 4.5:1・2.5.8 24×24px(例外あり)・1.4.1)を当てはめる</>,
-    colorInfo: <NoData>専用の定めなし(カラー・ボタンのページと同じ基準)</NoData>,
+    colorInfo: <NoData>専用の定めなし(カラーのページと同じ基準)</NoData>,
     stance: "Webのコンテンツが対象で、OSのホーム画面のコンポーネントの見た目や大きさは扱わない",
     exceptions: <NoData>記載なし</NoData>,
     accessibility: "知覚可能・操作可能 ― 1.4.3(コントラスト)・2.5.8(ターゲットサイズ)・1.4.1(色)で確認する",

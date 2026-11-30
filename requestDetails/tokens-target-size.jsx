@@ -281,7 +281,7 @@ export default function TokensTargetSizePage() {
         <div className="dsp-inner">
           <div style={styles.metaRow}>
             <span>コンポーネント / ターゲットサイズ</span>
-            <span>SPEC No. 047.5</span>
+            <span>SPEC No. 001.5</span>
           </div>
 
           <h1 style={styles.title}>ターゲットサイズ</h1>
