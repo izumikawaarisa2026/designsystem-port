@@ -79,7 +79,7 @@ const SOURCES = [
       { term: "単一選択 / 複数選択", desc: "公式の種類は2つ。単一選択はラジオボタンのように1つだけ、複数選択はチェックボックスのように複数(またはゼロ)を選べる。M2の「トグルボタン」が、M3でこの2種類を持つ「セグメントボタン」に一新された。" },
     ],
     stance:
-      <>選択肢を選ぶ・表示を切り替える・要素を並べ替えるのを助け、アイコン・ラベル・その両方を入れられる。単一選択は、選択肢から1つを選ぶ・表示を切り替える・5つまでの要素を並べ替えるときに使う(例: 飲み物のサイズ)。複数選択は、選ばなくてもよく、何も選ばない状態も含めていくつでも選べる(例: レストラン検索の価格帯の絞り込み)。セグメントは5個まで。画面やフレームの端から十分な余白を取り、広い画面の幅いっぱいに広げない(ラベルの周りの余白が大きくなりすぎて使いにくいため)。例外: <Hl>5個を超えるならチップなど別のコンポーネントを検討する</Hl>。</>,
+      <>選択肢を選ぶ・表示を切り替える・要素を並べ替えるのを助け、アイコン・ラベル・その両方を入れられる。単一選択は、選択肢から1つを選ぶ・表示を切り替える・5つまでの要素を並べ替えるときに使う(例: 飲み物のサイズ)。複数選択は、選ばなくてもよく、何も選ばない状態も含めていくつでも選べる(例: レストラン検索の価格帯の絞り込み)。セグメントは5個まで。画面やフレームの端から十分な余白を取り、広い画面の幅いっぱいに広げない(ラベルの周りの余白が大きくなりすぎて使いにくいため)。例外: <Hl>5個を超えるならチップなど別のコンポーネントを検討する</Hl>。色の値はデザイントークンで実装し、ダイナミックカラーにも対応する。輪郭線は背景と3:1以上にし、選択状態はチェックマークと色の両方で示して色だけに頼らない。</>,
     exceptions:
       <NoData>記載なし</NoData>,
     accessibility:
@@ -321,7 +321,7 @@ export default function NavigationSegmentedControlPage() {
                 <div style={styles.termLine}><span style={styles.termLabel}>名称</span>{s.term}</div>
                 <div style={styles.positionBadge}>{s.position}</div>
                 <InfoBox label="サイズ" accent="#3C5A73">{s.size}</InfoBox>
-                <InfoBox label="色">{s.colorInfo}</InfoBox>
+                {hasRow(SOURCES, "colorInfo") && <InfoBox label="色">{s.colorInfo}</InfoBox>}
                 <div style={styles.sourceStance}>{s.stance}</div>
                 {hasRow(SOURCES, "exceptions") && <InfoBox label="例外・許容ケース">{s.exceptions}</InfoBox>}
                 <InfoBox label="アクセシビリティ(WCAG基準)">{s.accessibility}</InfoBox>
@@ -361,8 +361,10 @@ export default function NavigationSegmentedControlPage() {
                 {SOURCES.map((s) => (<div key={s.key} style={{ ...styles.cell, ...styles.textCell }}>{s.position}</div>))}
                 <div style={styles.labelCell}>サイズ</div>
                 {SOURCES.map((s) => (<div key={s.key} style={{ ...styles.cell, ...styles.textCell }}>{s.size}</div>))}
-                <div style={styles.labelCell}>色</div>
-                {SOURCES.map((s) => (<div key={s.key} style={{ ...styles.cell, ...styles.textCell }}>{s.colorInfo}</div>))}
+                {hasRow(SOURCES, "colorInfo") && (<>
+                  <div style={styles.labelCell}>色</div>
+                  {SOURCES.map((s) => (<div key={s.key} style={{ ...styles.cell, ...styles.textCell }}>{s.colorInfo}</div>))}
+                </>)}
                 <div style={styles.labelCell}>基本方針</div>
                 {SOURCES.map((s) => (<div key={s.key} style={{ ...styles.cell, ...styles.textCell }}>{s.stance}</div>))}
                 {hasRow(SOURCES, "exceptions") && (<>

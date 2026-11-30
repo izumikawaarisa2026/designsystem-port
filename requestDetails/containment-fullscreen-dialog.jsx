@@ -132,7 +132,7 @@ const SOURCES = [
     exceptions:
       "上に別のダイアログ(破棄の確認など)を重ねるなら、フォーカスを閉じ込める範囲を最前面のダイアログに移す。",
     accessibility:
-      "操作可能(Operable)・理解可能(Understandable) ― 「モーダルダイアログ」ページと共通。",
+      "操作可能(Operable)・理解可能(Understandable) ― 「モーダルダイアログ」ページと共通。色の専用の基準はないが、フォーカスの表示やボタンの境界線などには1.4.11(非テキストのコントラスト)がかかり得る。",
     useCases: [
       "ダイアログ・モーダルであることを支援技術に伝える(基本ダイアログと同じ)",
       "ダイアログを重ねるなら、フォーカストラップの対象を最前面に正しく移す",
@@ -343,7 +343,7 @@ export default function ContainmentFullscreenDialogPage() {
                 <div style={styles.positionBadge}>{s.position}</div>
                 <InfoBox label="推奨される使用シーン" accent="#5A9629"><UseCaseList items={s.scenarios} /></InfoBox>
                 <InfoBox label="サイズ" accent="#3C5A73">{s.size}</InfoBox>
-                <InfoBox label="色">{s.colorInfo}</InfoBox>
+                {hasRow(SOURCES, "colorInfo") && <InfoBox label="色">{s.colorInfo}</InfoBox>}
                 <div style={styles.sourceStance}>{s.stance}</div>
                 {hasRow(SOURCES, "exceptions") && <InfoBox label="例外・許容ケース">{s.exceptions}</InfoBox>}
                 <InfoBox label="アクセシビリティ(WCAG基準)">{s.accessibility}</InfoBox>
@@ -384,8 +384,10 @@ export default function ContainmentFullscreenDialogPage() {
                 {SOURCES.map((s) => (<div key={s.key} style={{ ...styles.cell, ...styles.textCell }}><UseCaseList items={s.scenarios} /></div>))}
                 <div style={styles.labelCell}>サイズ</div>
                 {SOURCES.map((s) => (<div key={s.key} style={{ ...styles.cell, ...styles.textCell }}>{s.size}</div>))}
-                <div style={styles.labelCell}>色</div>
-                {SOURCES.map((s) => (<div key={s.key} style={{ ...styles.cell, ...styles.textCell }}>{s.colorInfo}</div>))}
+                {hasRow(SOURCES, "colorInfo") && (<>
+                  <div style={styles.labelCell}>色</div>
+                  {SOURCES.map((s) => (<div key={s.key} style={{ ...styles.cell, ...styles.textCell }}>{s.colorInfo}</div>))}
+                </>)}
                 <div style={styles.labelCell}>基本方針</div>
                 {SOURCES.map((s) => (<div key={s.key} style={{ ...styles.cell, ...styles.textCell }}>{s.stance}</div>))}
                 {hasRow(SOURCES, "exceptions") && (<>
